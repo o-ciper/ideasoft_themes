@@ -1,0 +1,106 @@
+{% if navigationMenu.categories | length > 0 or site.menu_items.row1 | length > 0 %}
+	<nav id="navigation">
+		<div class="category-level-1">
+			<ul>
+				{% for firstLevelCategory in navigationMenu.categories %}
+					<li {% if firstLevelCategory.subCategories | length > 0 %}class="has-sub-category"{% endif %} data-selector="first-level-navigation">
+						<a href="{{ firstLevelCategory.url }}" title="{{ firstLevelCategory.name }}">
+                            <span>{{ firstLevelCategory.name }}</span>
+						</a>
+						{% if firstLevelCategory.subCategories | length > 0 %}
+                            <div class="sub-category category-level-2">
+                                <div class="container">
+                                    <div class="category-level-2-inside">
+                                        <ul>
+                                            {% for secondLevelCategory in firstLevelCategory.subCategories %}
+                                                <li class="{% if secondLevelCategory.subCategories | length > 0 %}has-sub-category{% endif %}">
+                                                    <a href="{{ secondLevelCategory.url }}" title="{{ secondLevelCategory.name }}">
+                                                        <span>{{ secondLevelCategory.name }}</span>
+                                                        {% if secondLevelCategory.subCategories | length > 0 %}
+                                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M4.64645 1.64645C4.84171 1.45118 5.15829 1.45118 5.35355 1.64645L11.3536 7.64645C11.5488 7.84171 11.5488 8.15829 11.3536 8.35355L5.35355 14.3536C5.15829 14.5488 4.84171 14.5488 4.64645 14.3536C4.45118 14.1583 4.45118 13.8417 4.64645 13.6464L10.2929 8L4.64645 2.35355C4.45118 2.15829 4.45118 1.84171 4.64645 1.64645Z" fill="#202020"/>
+                                                            </svg>
+                                                        {% endif %}
+                                                    </a>
+                                                    {% if secondLevelCategory.subCategories | length > 0 %}
+                                                        {% if navigationMenu.settings.thirdLevelCategoryCount > 0 %}
+                                                            {% set thirdLevelCategoryLimit = navigationMenu.settings.thirdLevelCategoryCount %}
+                                                        {% else %}
+                                                            {% set thirdLevelCategoryLimit = secondLevelCategory.subCategories | length %}
+                                                        {% endif %}
+                                                        <div class="sub-category category-level-3">
+                                                            <ul>
+                                                                {% for thirdLevelCategory in secondLevelCategory.subCategories | slice(0,thirdLevelCategoryLimit) %}
+                                                                    <li>
+                                                                        <a href="{{ thirdLevelCategory.url }}" title="{{ thirdLevelCategory.name }}">
+                                                                            <span>{{ thirdLevelCategory.name }}</span>
+                                                                        </a>
+                                                                    </li>
+                                                                {% endfor %}
+                                                                {% if navigationMenu.settings.thirdLevelCategoryCount > 0 and secondLevelCategory.subCategories | length > navigationMenu.settings.thirdLevelCategoryCount %}
+                                                                    <li class="navigation-show-all">
+                                                                        <a href="{{ secondLevelCategory.url }}">{{ theme.settings.navigation_showall }}</a>
+                                                                    </li>
+                                                                {% endif %}
+                                                            </ul>
+                                                            <div class="navigation-second-image">
+                                                                <a href="{{ secondLevelCategory.url }}" title="{{ secondLevelCategory.name }}">
+                                                                    <img src="{{ secondLevelCategory.imageUrl }}" alt="{{ secondLevelCategory.name }}"/>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    {% endif %}
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+						{% endif %}
+					</li>
+				{% endfor %}
+                {% if site.menu_items.row1 | length > 0 %}
+                    {% for firstLevelMenuItem in site.menu_items.row1 %}
+                        <li {% if firstLevelMenuItem.subMenus | length > 0 %}class="has-sub-category"{% endif %} data-selector="first-level-navigation">
+                            <a href="{{ firstLevelMenuItem.link }}" target="{{ firstLevelMenuItem.target }}" rel="noopener">
+                                <span>{{ firstLevelMenuItem.label }}</span>
+                            </a>
+                            {% if firstLevelMenuItem.subMenus | length > 0 %}
+                                <div class="sub-category category-level-2">
+                                    <ul>
+                                        {% for secondLevelMenuItem in firstLevelMenuItem.subMenus %}
+                                            <li {% if secondLevelMenuItem.subMenus | length > 0 %}class="has-sub-category"{% endif %}>
+                                                <a href="{{ secondLevelMenuItem.link }}" target="{{ secondLevelMenuItem.target }}" rel="noopener">
+                                                    <span>{{ secondLevelMenuItem.label }}</span>
+                                                    {% if secondLevelMenuItem.subMenus | length > 0 %}
+                                                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                                            <path d="M4 2.50043L7.3348 5.83554C7.35647 5.85718 7.37367 5.88288 7.3854 5.91118C7.39713 5.93947 7.40317 5.9698 7.40317 6.00043C7.40317 6.03106 7.39713 6.06138 7.3854 6.08968C7.37367 6.11797 7.35647 6.14367 7.3348 6.16532L4 9.50043" stroke="black" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+                                                    {% endif %}
+                                                </a>
+                                                {% if secondLevelMenuItem.subMenus | length > 0 %}
+                                                    <div class="sub-category category-level-3">
+                                                        <ul>
+                                                            {% for thirdLevelMenuItem in secondLevelMenuItem.subMenus %}
+                                                                <li>
+                                                                    <a href="{{ thirdLevelMenuItem.link }}" target="{{ thirdLevelMenuItem.target }}" rel="noopener">{{ thirdLevelMenuItem.label }}</a>
+                                                                </li>
+                                                            {% endfor %}
+                                                        </ul>
+                                                    </div>
+                                                {% endif %}
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                {% endif %}
+			</ul>
+		</div>
+	</nav>
+	<script>
+		var navigationMenu = {{ navigationMenu | json_encode }};
+	</script>
+{% endif %}

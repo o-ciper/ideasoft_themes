@@ -1,0 +1,106 @@
+{% import 'html/snippets/icon-set.twig' as iconset %}
+<div class="footer-row-1">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                {% if theme.settings.footer_logo %}
+                    <div class="footer-logo">
+                        <a href="{{ path('entry') }}" aria-label="Logo">
+                            <img src="{{ themeAsset(theme.settings.footer_logo) }}" alt="">
+                        </a>
+                    </div>
+                {% endif %}
+                {% if theme.settings.footer_description %}
+                    <div class="footer-description">
+                        {{ theme.settings.footer_description }}
+                    </div>
+                {% endif %}
+                <div class="footer-social">
+                    {% if theme.settings.instagram %}
+                        <div>
+                            <a class="footer-social-instagram" href="{{ theme.settings.instagram }}" target="_blank">
+                                {{ iconset.iconInstagram() }}
+                            </a>
+                        </div>
+                    {% endif %}
+                    {% if theme.settings.facebook %}
+                        <div>
+                            <a class="footer-social-facebook" href="{{ theme.settings.facebook }}" target="_blank">
+                                {{ iconset.iconFacebook() }}
+                            </a>
+                        </div>
+                    {% endif %}
+                    {% if theme.settings.twitter %}
+                        <div>
+                            <a class="footer-social-twitter" href="{{ theme.settings.twitter }}" target="_blank">
+                                {{ iconset.iconTwitter() }}
+                            </a>
+                        </div>
+                    {% endif %}
+                    {% if theme.settings.youtube %}
+                        <div>
+                            <a class="footer-social-youtube" href="{{ theme.settings.youtube }}" target="_blank">
+                                {{ iconset.iconYoutube() }}
+                            </a>
+                        </div>
+                    {% endif %}
+                    {% if theme.settings.pinterest %}
+                        <div>
+                            <a class="footer-social-pinterest" href="{{ theme.settings.pinterest }}" target="_blank">
+                                {{ iconset.iconPinterest() }}
+                            </a>
+                        </div>
+                    {% endif %}
+                    {% if theme.settings.linkedin %}
+                        <div>
+                            <a class="footer-social-linkedin" href="{{ theme.settings.linkedin }}" target="_blank">
+                                {{ iconset.iconLinkedin() }}
+                            </a>
+                        </div>
+                    {% endif %}
+                    {% if theme.settings.whatsapp %}
+                        <div>
+                            <a class="footer-social-whatsapp" href="https://wa.me/9{{ theme.settings.whatsapp | replace({' ': ''}) }}" target="_blank">
+                                {{ iconset.iconWhatsappSocial() }}
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-md-8 offset-md-1">
+                {% if theme.settings.footer_links | spaceless | length > 0 %}
+                    <div class="footer-menu-container" data-menu-type="{{ theme.settings.footer_menu_type }}">
+                        {{ theme.settings.footer_links | raw }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="footer-copyright">
+    <div class="container">
+        <div class="row align-items-center justify-content-center flex-column-reverse flex-lg-row justify-content-lg-between">
+            <div class="col-lg-auto">
+                {% if theme.settings.copyright %}
+                    <div class="copyright">{{ theme.settings.copyright | raw }}</div>
+                {% endif %}
+            </div>
+            <div class="col-lg-auto">
+                {% if theme.settings.footer_ssl_image %}
+                    <div class="footer-ssl">
+                        <img src="{{ themeAsset(theme.settings.footer_ssl_image) }}" alt="">
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% if theme.settings.scroll_top %}
+    <div id="scroll-top">
+        <div>
+            <svg width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.57104 0.265448L15.7638 8.4329C16.0787 8.79128 16.0787 9.37192 15.7638 9.73121C15.4489 10.0896 14.9374 10.0896 14.6225 9.73121L8.0004 2.21159L1.37835 9.73031C1.06343 10.0887 0.551911 10.0887 0.236192 9.73031C-0.078729 9.37193 -0.0787291 8.79038 0.236192 8.432L7.42889 0.264543C7.74056 -0.0883339 8.26011 -0.0883339 8.57104 0.265448Z" fill="white"/>
+            </svg>
+        </div>
+    </div>
+{% endif %}

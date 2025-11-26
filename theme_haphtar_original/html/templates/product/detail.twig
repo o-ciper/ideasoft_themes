@@ -1,0 +1,482 @@
+{% import 'html/snippets/icon-set.twig' as iconset %}
+{% extends 'html/layouts/content-only.twig' %}
+{% block page_scripts %}
+	<script type="text/javascript" src="{{ themeAsset('javascript/jquery.elevatezoom.js') }}"></script>
+	<script type="text/javascript" src="{{ themeAsset('javascript/rateyo.js') }}"></script>
+	<script type="text/javascript" src="{{ themeAsset('javascript/product.js') }}"></script>
+{% endblock %}
+{% block content %}
+<div id="product-detail-container">
+	{% include 'html/snippets/product/breadcrumb.twig' %}
+	<div class="product-area-top">
+		<div class="row">
+            <div class="col-lg-1 order-lg-1 order-2">
+                {% if product.images | length > 0 %}
+                    <div id="product-thumb-image" class="row">
+                        {% for image in product.images %}
+                            {% if image.thumbUrl %}
+                                <div class="thumb-item col-auto{% if theme.settings.display_image_cover %} image-cover{% endif %}">
+                                    <a href="#" data-image="{{ image.originalUrl }}" data-zoom-image="{{ image.originalUrl }}">
+                                        <img loading="lazy" decoding="async" src="{{ image.thumbUrl }}" alt="{{ image.alt | default(product.fullName) }}">
+                                    </a>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+			<div class="col-lg-5 order-lg-2 order-1">
+                <div class="product-left position-relative">
+                    <div class="product-label-group">
+                        {% if product.isNew %}
+                            <div class="new-label">{{ theme.settings.label_new }}</div>
+                        {% endif %}
+                        {% if product.isDigitalProduct %}
+                            <div class="digital-label">{{ theme.settings.label_digital }}</div>
+                        {% endif %}
+                    </div>
+                    {% if product.hasGift %}
+                        <div class="product-gift">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                <path d="M16.9166 2.33334C17.6057 2.3331 18.2837 2.50726 18.8873 2.83959C19.491 3.17192 20.0007 3.65161 20.3691 4.23399C20.7374 4.81637 20.9524 5.4825 20.9939 6.17033C21.0355 6.85817 20.9023 7.54533 20.6068 8.16784L24.5 8.16667C24.8094 8.16667 25.1061 8.28959 25.3249 8.50838C25.5437 8.72717 25.6666 9.02392 25.6666 9.33334V14C25.6666 14.3094 25.5437 14.6062 25.3249 14.825C25.1061 15.0438 24.8094 15.1667 24.5 15.1667H23.3333V24.5C23.3333 24.8094 23.2104 25.1062 22.9916 25.325C22.7728 25.5438 22.4761 25.6667 22.1666 25.6667H5.83331C5.52389 25.6667 5.22715 25.5438 5.00836 25.325C4.78956 25.1062 4.66665 24.8094 4.66665 24.5V15.1667H3.49998C3.19056 15.1667 2.89381 15.0438 2.67502 14.825C2.45623 14.6062 2.33331 14.3094 2.33331 14V9.33334C2.33331 9.02392 2.45623 8.72717 2.67502 8.50838C2.89381 8.28959 3.19056 8.16667 3.49998 8.16667L7.39315 8.16784C6.97753 7.29479 6.88521 6.30258 7.13263 5.36784C7.38005 4.4331 7.95115 3.61649 8.74426 3.06338C9.53737 2.51028 10.501 2.25657 11.4637 2.34742C12.4263 2.43827 13.3255 2.86778 14.0011 3.5595C14.3804 3.17045 14.8338 2.86146 15.3346 2.65084C15.8354 2.44022 16.3734 2.33226 16.9166 2.33334ZM21 15.1667H6.99998V23.3333H21V15.1667ZM23.3333 10.5H4.66665V12.8333H23.3333V10.5ZM11.0833 4.66667C10.6339 4.66689 10.2018 4.84001 9.87653 5.15015C9.55127 5.46029 9.3578 5.88367 9.3362 6.33257C9.3146 6.78147 9.46654 7.22148 9.76052 7.56141C10.0545 7.90134 10.468 8.11514 10.9153 8.1585L11.0833 8.16667H12.8333V6.41667C12.8333 5.98164 12.6712 5.56222 12.3788 5.24018C12.0863 4.91815 11.6843 4.7166 11.2513 4.67484L11.0833 4.66667ZM16.9166 4.66667L16.7486 4.67484C16.3443 4.71358 15.9659 4.89181 15.6786 5.17897C15.3912 5.46612 15.2127 5.84431 15.1736 6.24867L15.1666 6.41667V8.16667H16.9166L17.0846 8.1585C17.5175 8.11654 17.9192 7.9149 18.2115 7.59289C18.5038 7.27088 18.6658 6.85157 18.6658 6.41667C18.6658 5.98178 18.5038 5.56246 18.2115 5.24045C17.9192 4.91844 17.5175 4.7168 17.0846 4.67484L16.9166 4.66667Z" fill="#FCD754"/>
+                            </svg>
+                        </div>
+                    {% endif %}
+                    <div class="product-image{% if theme.settings.display_image_cover %} image-cover{% endif %}">
+						<div id="product-primary-image">
+							{% if product.images | length > 0 %}
+								<img loading="lazy" decoding="async" id="primary-image" alt="{{ product.primaryImage.alt | default(product.fullName) }}" src="{{ product.primaryImage.originalUrl }}" data-zoom-image="{{ product.primaryImage.originalUrl }}" />
+							{% else %}
+								<img loading="lazy" decoding="async" class="product-no-picture" alt="{{ product.fullName }}" src="{{ getNopicImageUrl() }}" />
+							{% endif %}
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-6 order-3">
+				<div class="product-right">
+                    <div class="product-list-group">
+                        <div class="product-title">
+                            <h1>{{ product.fullName }}</h1>
+                        </div>
+                        <div class="product-comments-container" data-selector="add-comment">
+                            <div class="product-comment-rating" data-rank="{{ product.averageCommentRank | number_format(2, '.', ',') }}"></div>
+                            <span>{{ product.averageCommentRank | number_format(1) }} {{ theme.settings.product_comment_point_text }} / {{ product.commentCount }} {{ theme.settings.product_comment_text }}</span>
+                        </div>
+                        {% if preferences.sales_allowed %}
+                            <div class="product-price-wrapper">
+                                <div class="product-price{% if product.isDiscounted %} has-discount{% endif %}">
+                                    {% if product.isDiscounted and preferences.sales_allowed %}
+                                        <div class="discount-label">%{{ product.discountPercent }} İNDİRİM</div>
+                                    {% endif %}
+                                    <div class="d-flex align-items-center">
+                                        <div class="product-price-old">
+                                            {{ product.priceWithTax(preferences.default_currency) | money }} {{ preferences.default_currency }}
+                                        </div>
+                                        {% if product.isDiscounted and preferences.sales_allowed %}
+                                            <div class="product-price-new">
+                                                {{ product.discountedPriceWithTax(preferences.default_currency) | money }} {{ preferences.default_currency }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                {% if product.lowestPrice and theme.settings.display_product_lowest_price %}
+                                    <div class="product-lowest-price">
+                                        {{ getLang("_LowestInstallment_") | replace({'(arg0)' : (product.lowestPrice | money) ~ ' ' ~ preferences.default_currency }) }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="product-list-group">
+                        <div class="product-list-container">
+                            {% if product.categories | length > 0 and theme.settings.display_category_detail %}
+                                <div class="product-list-row product-categories">
+                                    <div class="product-list-title">{{ getLang("_Category_") }}</div>
+                                    <div class="product-list-content">
+                                        <span>
+                                            {% for category in product.categories %}
+                                                <a href='{{ category.url }}' title="{{ category.name ~ ' ' ~ theme.settings.detail_category_text }}">{{ category.name }}</a>
+                                                {% if not loop.last %}<span>, </span>{% endif %}
+                                            {% endfor %}
+                                        </span>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            {% if product.brand and theme.settings.display_brand_detail %}
+                                <div class="product-list-row product-brands">
+                                    <div class="product-list-title">{{ getLang("_Brand_") }}</div>
+                                    <div class="product-list-content">
+                                        <a href="{{ product.brand.url }}" title="{{ product.brand.name ~ ' ' ~ theme.settings.detail_brand_text }}">{{ product.brand.name }}</a>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            {% if product.collections | length > 0 and theme.settings.display_collection_detail %}
+                                <div class="product-list-row product-collections">
+                                    <div class="product-list-title">{{ getLang("_Collection_") }}</div>
+                                    <div class="product-list-content">
+                                        <span>
+                                            {% for collection in product.collections %}
+                                                <a href='{{ collection.url }}' title="{{ collection.name }}">{{ collection.name }}</a>
+                                                {% if not loop.last %}<span>, </span>{% endif %}
+                                            {% endfor %}
+                                        </span>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            {% if theme.settings.display_sku %}
+                                <div class="product-list-row">
+                                    <div class="product-list-title">{{ getLang("_StockCode_") }}</div>
+                                    <div class="product-list-content">{{ product.sku }}</div>
+                                </div>
+                            {% endif %}
+                            {% for selectionGroup in product.selectionGroups %}
+                                <div class="product-list-row">
+                                    <div class="product-list-title">{{ selectionGroup.name }}</div>
+                                    <div class="product-list-content">
+                                        <div class="selectbox">
+                                            <select class="form-control" data-selector="selection-group" data-id="{{ selectionGroup.id }}" data-name="{{ selectionGroup.name }}">
+                                                <option value="">{{ getLang("_Choose_") }}</option>
+                                                {% for selection in selectionGroup.selections %}
+                                                    <option value="{{ selection.name }}">
+                                                        {{ selection.name }}
+                                                    </option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                            {% for labelGroup in product.labelGroups %}
+                                <div class="product-list-row">
+                                    <div class="product-list-title">{{ labelGroup.name }}</div>
+                                    <div class="product-list-content">
+                                        <span>
+                                            {% for label in labelGroup.labels %}
+                                                <a href="{{ label.url }}" title="{{ label.name ~ ' ' ~ theme.settings.detail_label_text }}">
+                                                    {{ label.name }}
+                                                </a>
+                                                {% if not loop.last %}<span>, </span>{% endif %}
+                                            {% endfor %}
+                                        </span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                            {% for extraInfo in product.extraInfos %}
+                                <div class="product-list-row">
+                                    <div class="product-list-title">{{ extraInfo.name }}</div>
+                                    <div class="product-list-content">{{ extraInfo.value }}</div>
+                                </div>
+                            {% endfor %}
+                            {% if product.hasGift and product.gift %}
+                                <div class="product-list-row">
+                                    <div class="product-list-title">
+                                        {{ getLang('_Gift_') }}
+                                    </div>
+                                    <div class="product-list-content">{{ product.gift }}</div>
+                                </div>
+                            {% endif %}
+                            {% if product.hasWarranty %}
+                                <div class="product-list-row">
+                                    <div class="product-list-title">{{ getLang("_Warranty_") }}</div>
+                                    <div class="product-list-content">{{ product.warranty }}&nbsp;{{ getLang("_Month_") }}</div>
+                                </div>
+                            {% endif %}
+                            {% if product.marketPriceDetail %}
+                                <div class="product-list-row">
+                                    <div class="product-list-title">{{ getLang("_MarketPrice_") }}</div>
+                                    <div class="product-list-content">
+                                        {{ product.marketPriceDetail | raw }}
+                                    </div>
+                                </div>
+                            {% endif %}
+                            {% if product.isEligibleRetailerComparisonPrice and theme.settings.display_retailer_comparison_price %}
+                                <div class="product-list-row">
+                                    <div class="product-list-title">{{ getLang("_Price_") }}</div>
+                                    <div class="product-list-content">
+                                        {{ product.retailerComparisonPrice | money }} {{ product.currency }} + {{ getLang("_Tax_") }}
+                                    </div>
+                                </div>
+                            {% endif %}
+                            {% if preferences.sales_allowed and theme.settings.display_without_tax_price %}
+                                <div class="product-list-row">
+                                    <div class="product-list-title">
+                                        {% if product.isEligibleRetailerComparisonPrice and theme.settings.display_retailer_comparison_price %}
+                                            {{ getLang("_PartnerPrice_") }}
+                                        {% elseif preferences.sales_allowed %}
+                                            {{ getLang("_Price_") }}
+                                        {% endif %}
+                                    </div>
+                                    <div class="product-list-content">{{ product.priceWithoutTax(product.currency) | money }} {{ product.currency }} + {{ getLang("_Tax_") }}</div>
+                                </div>
+                            {% endif %}
+                            {% if product.isEligibleMoneyOrderDiscount %}
+                                <div class="product-list-row">
+                                    <div class="product-list-title">{{ getLang("_MoneyOrder_") }}</div>
+                                    <div class="product-list-content">
+                                        {{ product.moneyOrderPriceWithTax(preferences.default_currency) | money }} {{ preferences.default_currency }}
+                                        {% if product.isEligibleMoneyOrderDiscount %}
+                                            {{ getLang("_BankTransferMsg_") | replace({'(arg0)' : product.moneyOrderDiscount | money }) }}
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                        {% if product.isVariantAvailable %}
+                            <div class="product-options">
+                                {% if theme.settings.optioned_product_view_type == "radiobox_multiple"  %}
+                                    <div class="variant-group-title">{{ getLang("_Options_") }}</div>
+                                {% endif %}
+                                {% include "html/snippets/product/option.twig" %}
+                            </div>
+                        {% endif %}
+                        {% if product.customization  %}
+                            <div class="product-list-block">
+                                {% include 'html/snippets/product/customization.twig' %}
+                            </div>
+                        {% endif %}
+                        {% if product.subscription and product.isAvailableForSales %}
+                            <div class="product-subscription mb-4 mb-md-5">
+                                {% include 'html/snippets/product/subscription.twig' %}
+                            </div>
+                        {% endif %}
+                        {% if preferences.sales_allowed %}
+                            <div class="product-cart-buttons">
+                                {% if product.isAvailableForSales %}
+                                    {% if theme.settings.qtytype == 'select' or theme.settings.qtytype == "textbox" or theme.settings.qtytype == "plusminus" %}
+                                        {% if theme.settings.qtytype == "select" %}
+                                            <div class="product-qty-wrapper product-qty-wrapper-select">
+                                                <div class="product-qty" data-selector="qty-wrapper">
+                                                    <select name="qty-input" id="qty-input" data-selector="qty" data-context="detail" data-stocktype="{{ product.stockTypeLabel }}" data-stockamount='{{ product.stockAmount }}' value="1" aria-label="Quantity">
+                                                        {% for i in 1..10 %}
+                                                            <option value="{{ i }}">{{ i }}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        {% elseif theme.settings.qtytype == "textbox" %}
+                                            <div class="product-qty-wrapper product-qty-wrapper-select">
+                                                <div class="product-qty" data-selector="qty-wrapper">
+                                                    <div>
+                                                        <input type="text" id="qty-input" data-selector="qty" data-context="detail" data-stocktype="{{ product.stockTypeLabel }}" data-stockamount='{{ product.stockAmount }}' value="1" aria-label="Quantity" autocomplete="off">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {% elseif theme.settings.qtytype == "plusminus" %}
+                                            <div class="product-qty-wrapper">
+                                                <div class="product-qty" data-selector="qty-wrapper">
+                                                    <a href="javascript:void(0)" data-selector="decrease-qty" aria-label="Decrease Quantity">
+                                                        {{ iconset.iconMinus() }}
+                                                    </a>
+                                                    <div>
+                                                        <input type="text" id="qty-input" data-selector="qty" data-context="detail" data-stocktype="{{ product.stockTypeLabel }}" data-stockamount='{{ product.stockAmount }}' value="1" aria-label="Quantity" autocomplete="off">
+                                                    </div>
+                                                    <a href="javascript:void(0)" data-selector="increase-qty" aria-label="Increase Quantity">
+                                                        {{ iconset.iconPlus() }}
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                    {% endif %}
+                                    {% if product.realAmount > 0 %}
+                                        <div class="product-buttons-wrapper">
+                                            <div class="product-buttons-row">
+                                                <div>
+                                                    <a href="javascript:void(0);" class="add-to-cart-button" data-selector="add-to-cart" data-context="detail" data-product-id="{{ product.id }}">{{ theme.settings.addtocart_button }}</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <div class="product-buttons-wrapper">
+                                            <div class="product-buttons-row">
+                                                <div>
+                                                    <a href="javascript:void(0);" class="no-stock-button">{{ theme.settings.nostock_button }}</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                {% elseif product.stockAmount == 0 %}
+                                    <div class="product-buttons-wrapper">
+                                        <div class="product-buttons-row">
+                                            <div>
+                                                <a href="javascript:void(0);" class="remind-me-button" data-selector="stock-warning">{{ theme.settings.remindme_button }}</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if product.isDigitalProduct %}
+                        <div class="digital-product-warning">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="#856404" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 8V13" stroke="#856404" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.9945 16H12.0035" stroke="#856404" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>{{ getLang("_DigitalProductWarning_") }}</span>
+                        </div>
+                    {% endif %}
+                    {% if theme.settings.display_user_buttons %}
+                        <div id="product-user-buttons">
+                            {% if theme.settings.display_favori_buttons %}
+                                <div>
+                                    <a href="javascript:void(0);" class="add-my-favorites{{ isFavoriteProduct(product.id) ? ' favorite-product' }}" data-selector="add-my-favorites" data-product-id="{{ product.id }}" aria-label="Add To Favorites">
+                                        <div class="icon-favori">
+                                            {{ iconset.iconFavori() }}
+                                        </div>
+                                        <div class="icon-favori-add">
+                                            {{ iconset.iconFavoriAdd() }}
+                                        </div>
+                                        <span data-favorite-product="{{ theme.settings.user_favorite_product }}" data-add-to-favorites="{{ theme.settings.user_add_my_favorites }}"></span>
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {% if theme.settings.display_comment_buttons %}
+                                <div>
+                                    <a href="javascript:void(0);" class="add-comment" data-selector="add-comment">
+                                        {{ iconset.iconComment() }}
+                                        <span>{{ theme.settings.user_add_comment }}</span>
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {% if theme.settings.display_recommend_buttons %}
+                                <div>
+                                    <a href="javascript:void(0);" class="recommend-product" data-selector="recommend-product">
+                                        {{ iconset.iconRecommend() }}
+                                        <span>{{ theme.settings.user_recommend_product }}</span>
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {% if product.isPriceDiscountNotifiable %}
+                                <div>
+                                    <a href="javascript:void(0);" class="price-warning" data-selector="price-warning">
+                                        {{ iconset.iconPriceWarning() }}
+                                        <span>{{ theme.settings.user_price_warning }}</span>
+                                    </a>
+                                </div>
+                            {% endif %}
+                            {% if theme.settings.display_social_share_button %}
+                                <div class="product-social">
+                                    <a href="javascript:void(0);" class="openbox product-social-icon" data-target="product-social-content">
+                                        {{ iconset.iconShare() }}
+                                        <span>{{ theme.settings.user_share }}</span>
+                                    </a>
+                                    <div class="product-social-content openbox-content">
+                                        <div>
+                                            <div>
+                                                <a href="javascript:void(0);" class="product-social-facebook" data-selector="share-link" data-type="facebook">
+                                                    {{ iconset.iconProductFacebook() }}
+                                                </a>
+                                            </div>
+                                            <div>
+                                                <a href="javascript:void(0);" class="product-social-twitter" data-selector="share-link" data-type="twitter">
+                                                    {{ iconset.iconProductTwitter() }}
+                                                </a>
+                                            </div>
+                                            <div>
+                                                <a href="javascript:void(0);" class="product-social-pinterest" data-selector="share-link" data-type="pinterest">
+                                                    {{ iconset.iconProductPinterest() }}
+                                                </a>
+                                            </div>
+                                            <div>
+                                                <a href="javascript:void(0);" class="product-social-whatsapp" data-selector="share-link" data-type="whatsapp">
+                                                    {{ iconset.iconProductWhatsapp() }}
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            {% if theme.settings.display_compare_button %}
+                                <div class="product-compare">
+                                    <a href="javascript:void(0);" class="{{ isComparedProduct(product.id) ? ' active' : '' }}" data-selector="compare-check" data-product-id="{{ product.id }}">
+                                        {{ iconset.iconCompare() }}
+                                        <span>{{ getLang("_Compare_") }}</span>
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    {% if product.buttons | length > 0 and theme.settings.display_cargo_buttons %}
+                        <div class="product-cargo-buttons">
+                            {% for productButton in product.buttons %}
+                                <div class="product-cargo-button {{ productButton.name }}">
+                                    <i></i>
+                                    <span>{{ getLang('_' ~ productButton.name ~ '_') }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="product-area-bottom"> 
+        {% include 'html/snippets/product/tab.twig' %}
+		{% include 'html/snippets/product/promotion.twig' %}
+		{% if similar_product_showcase_items | length > 0 %}
+			<div class="default-products similar-products">
+				<div class="products-header">
+					<span>{{ theme.settings.similar_products }}</span>
+                    <p>{{ theme.settings.similar_products_sub }}</p>
+				</div>
+				<div class="products-content row">
+					{% for item in similar_product_showcase_items %}
+						<div class="col-auto">
+							{% include 'html/snippets/showcase-item.twig' %}
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+		{% endif %}
+		{% if offered_product_showcase_items | length > 0 %}
+			<div class="default-products offered-products">
+				<div class="products-header">
+					<span>{{ theme.settings.offered_products }}</span>
+                    <p>{{ theme.settings.offered_products_sub }}</p>
+				</div>
+				<div class="products-content row">
+					{% for item in offered_product_showcase_items %}
+						<div class="col-auto">
+							{% include 'html/snippets/showcase-item.twig' %}
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+		{% endif %}
+		{% if combine_product_showcase_items | length > 0 %}
+			<div class="default-products combined-products">
+				<div class="products-header">
+					<span>{{ theme.settings.combined_products }}</span>
+				</div>
+				<div class="products-content row">
+					{% set showcase = {'type':'CombineProducts'} %}
+					{% for item in combine_product_showcase_items %}
+						<div class="col-auto">
+							{% include 'html/snippets/showcase-item.twig' %}
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+		{% endif %}
+		{% if product.tags | length > 0 %}
+			<div class="product-tags">
+				<div class="product-tags-title">{{ getLang("_LabelFilter_") }} :</div>
+				<div class="product-tags-content">
+					{% for tag in product.tags %}
+						<a href="{{ tag.url }}" title="{{ tag.name }}" target="_blank">{{ tag.name }}</a>
+					{% endfor %}
+				</div>
+			</div>
+		{% endif %}
+	</div>
+	{% if theme.settings.use_rich_snippets %}
+		{% include 'html/snippets/product/rich-snippet.twig' %}
+	{% endif %}
+	{% include 'html/snippets/product/tracking.twig' %}
+	{% include 'html/snippets/product/form/add-comment.twig' %}
+	{% include 'html/snippets/product/form/send-recommend.twig' %}
+    {% include 'html/snippets/product/form/add-question.twig' %}
+</div>
+{% endblock %}

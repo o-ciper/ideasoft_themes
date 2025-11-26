@@ -1,0 +1,243 @@
+{% extends 'html/layouts/content-fluid.twig' %}
+{% block content %}
+    {% if theme.settings.slide_status %}
+        <div id="entry-slider">
+            {% if theme.settings.slide_varyant == 'themeslider' %}
+                {% include 'html/snippets/theme-slider.twig' %}
+            {% else %}
+                {{ macro_global('slider', 'default') }}
+            {% endif %}
+        </div>
+    {% endif %}
+    <div class="container">
+        {% if theme.settings.theme_banner_check %}
+            <div class="theme-banner-wrapper">
+                <div class="row">
+                    <div class="col-md-6">
+                        {% if theme.settings.theme_banner_check_1 %}
+                            <div class="theme-banner">
+                                {% if theme.settings.theme_banner_link_1 %}
+                                    <a href="{{ theme.settings.theme_banner_link_1 }}"{% if theme.settings.theme_banner_target_1 %} target="_blank"{% endif %}>
+                                {% endif %}
+                                    <div class="theme-banner-image theme-banner-image-square{% if theme.settings.display_image_cover %} image-cover{% endif %}">
+                                        <img loading="lazy" decoding="async" src="{{ themeAsset(theme.settings.theme_banner_image_1) }}" alt="{{ theme.settings.theme_banner_tag_title_1 }}" />
+                                    </div>
+                                {% if theme.settings.theme_banner_link_1 %}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            {% for i in 2..3 %}
+                                {% set themeBannerCheck = theme.settings["theme_banner_check_" ~ i] %}
+                                {% set themeBannerTagTitle = theme.settings["theme_banner_tag_title_" ~ i] %}
+                                {% set themeBannerLink = theme.settings["theme_banner_link_" ~ i] %}
+                                {% set themeBannerTarget = theme.settings["theme_banner_target_" ~ i] %}
+                                {% set themeBannerImage = theme.settings["theme_banner_image_" ~ i] %}
+                                {% if themeBannerCheck %}
+                                    <div class="col-12">
+                                        <div class="theme-banner">
+                                            {% if themeBannerLink %}
+                                                <a href="{{ themeBannerLink }}"{% if themeBannerTarget %} target="_blank"{% endif %}>
+                                            {% endif %}
+                                                <div class="theme-banner-image theme-banner-image-rectangle{% if theme.settings.display_image_cover %} image-cover{% endif %}">
+                                                    <img loading="lazy" decoding="async" src="{{ themeAsset(themeBannerImage) }}" alt="{{ themeBannerTagTitle }}" />
+                                                </div>
+                                            {% if themeBannerLink %}
+                                                </a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        <div class="list-tab standart-list-tab">
+            {% set tabList = 
+                {
+                    'new' : theme.settings['listtab_new_title'],
+                    'discounted' : theme.settings['listtab_discounted_title'],
+                    'home' : theme.settings['listtab_home_title']
+                }
+            %}
+            <div class="list-tab-title">
+                {% for tab in tabList %}
+                    <div class="{% if loop.first %}active{% endif %}" data-tab-index="{{ loop.index }}">
+                        <a href="javascript:void(0);">
+                            <span>{{ tab }}</span>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="list-tab-content">
+                {% for key, tab in tabList %}
+                    {% set productList = getProducts(key, {'limit': 20}) %}
+                    <div class="list-tab-products{% if loop.first %} active{% endif %}" data-tab-content="{{ loop.index }}" data-tab-title="{{ tab }}">
+                        {% if productList | length > 0 %}
+                            <div class="products-content row">
+                                {% for item in productList %}
+                                    <div class="col-6 col-md-4 col-xl-3">
+                                        {% include 'html/snippets/showcase-item.twig' %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="products-content-empty">
+                                {{ getLang('_ProductNotFound_') }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% if theme.settings.full_banner_check %}
+        <div class="full-banner">
+            <div class="container">
+                <a href="{{ theme.settings.full_banner_link }}"{% if theme.settings.full_banner_target %} target="_blank"{% endif %}>
+                    <div class="row align-items-center">
+                        <div class="col-lg-5">
+                            {% if theme.settings.full_banner_title %}
+                                <div class="full-banner-title">
+                                    <span>{{ theme.settings.full_banner_title }}</span>
+                                </div>
+                            {% endif %}
+                            {% if theme.settings.full_banner_sub_title %}
+                                <div class="full-banner-sub-title">
+                                    <span>{{ theme.settings.full_banner_sub_title }}</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="full-banner-image">
+                                <img loading="lazy" decoding="async" src="{{ themeAsset(theme.settings.full_banner_image) }}" alt="{{ theme.settings.full_banner_title }}" />
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    {% endif %}
+    {% set productList = getProducts('featured', {'limit': 20}) %}
+    {% if productList | length > 0 %}
+        <div class="default-products featured-products">
+            <div class="container">
+                {% if theme.settings.featured_products_title or theme.settings.featured_products_sub_title %}
+                    <div class="products-header">
+                        {% if theme.settings.featured_products_title %}
+                            <span>{{ theme.settings.featured_products_title }}</span>
+                        {% endif %}
+                        {% if theme.settings.featured_products_sub_title %}
+                            <p>{{ theme.settings.featured_products_sub_title }}</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+                <div class="products-content row">
+                    {% for item in productList %}
+                        <div class="col-auto">
+                            {% include 'html/snippets/showcase-item.twig' %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+    {% if theme.settings.entry_bar_text_check %}
+        <div class="entry-bar-wrapper">
+            <div class="container">
+                {% if theme.settings.entry_bar_text_title or theme.settings.entry_bar_text_sub_title %}
+                    <div class="entry-bar-text">
+                        {% if theme.settings.entry_bar_text_title %}
+                            <span>{{ theme.settings.entry_bar_text_title }}</span>
+                        {% endif %}
+                        {% if theme.settings.entry_bar_text_sub_title %}
+                            <p>{{ theme.settings.entry_bar_text_sub_title }}</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+    <div class="container">
+        {% set productList = getProducts('popular', {'limit': 20}) %}
+        {% if productList | length > 0 %}
+            <div class="default-products popular-products">
+                {% if theme.settings.popular_products_title or theme.settings.popular_products_sub_title %}
+                    <div class="products-header">
+                        {% if theme.settings.popular_products_title %}
+                            <span>{{ theme.settings.popular_products_title }}</span>
+                        {% endif %}
+                        {% if theme.settings.popular_products_sub_title %}
+                            <p>{{ theme.settings.popular_products_sub_title }}</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+                <div class="row">
+                    {% for item in productList %}
+                        <div class="col-6 col-md-4 col-xl-3">
+                            {% include 'html/snippets/showcase-item.twig' %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+        {% if theme.settings.blog_check %}
+            {% set blogList = getBlogs() %}
+            {% if blogList | length > 0 %}
+                <div class="entry-blog-container">
+                    {% if theme.settings.blog_title or theme.settings.blog_sub_title %}
+                        <div class="entry-blog-header">
+                            {% if theme.settings.blog_title %}
+                                <span>{{ theme.settings.blog_title }}</span>
+                            {% endif %}
+                            {% if theme.settings.blog_sub_title %}
+                                <p>{{ theme.settings.blog_sub_title }}</p>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    <div class="entry-blog-content">
+                        <div class="row">
+                            {% for blog in blogList | slice(0,4) %}
+                                <div class="col-auto col-lg-6">
+                                    <div class="entry-blog-item-container">
+                                        <div class="entry-blog-item-image{% if theme.settings.display_image_cover %} image-cover{% endif %}">
+                                            <a href="{{ blog.url }}" title="{{ blog.title }}">
+                                                {% if blog.imagePath %}
+                                                    <img loading="lazy" decoding="async" src="{{ blog.imagePath }}" alt="{{ blog.title }}">
+                                                    {% else %}
+                                                    <div class="entry-blog-nopic">
+                                                        <i class="far fa-image"></i>
+                                                    </div>
+                                                {% endif %}
+                                            </a>
+                                        </div>
+                                        <div class="entry-blog-item-content">
+                                            <div class="entry-blog-title">
+                                                <a href="{{ blog.url }}" title="{{ blog.title }}">
+                                                    {{ blog.title }}
+                                                </a>
+                                            </div>
+                                            <div class="entry-blog-text">
+                                                <p>{{ blog.excerpt | raw }}</p>
+                                            </div>
+                                            <div class="entry-blog-item-button">
+                                                <a href="{{ blog.url }}">
+                                                    {{ theme.settings.blog_read_more }}
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+{% endblock %}

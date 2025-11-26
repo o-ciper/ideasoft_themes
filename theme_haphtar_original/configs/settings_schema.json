@@ -1,0 +1,2965 @@
+{
+    "theme_version": 2,
+    "group": {
+        "type": "tab",
+        "values": [
+            {
+                "name": "Genel Ayarlar",
+                "settings": {
+                    "logo": {
+                        "type": "image",
+                        "default_value": "images\/logo.png",
+                        "filename": "logo",
+                        "label": "Logo",
+                        "info": ""
+                    },
+                    "login_logo": {
+                        "type": "image",
+                        "default_value": "images\/login_logo.png",
+                        "filename": "login_logo",
+                        "label": "Üye Girişi vb Sayfaların Logosu",
+                        "info": "Üye ol, giriş yap, bayi giriş, zorunlu üyelik, şifremi unuttum, arıza \/ iade başvurusu, iletişim formu sayflarında gösterilecek logoyu buradan değiştirebilirsiniz"
+                    },
+                    "nopic_image": {
+                        "type": "image",
+                        "default_value": "images\/nopic_image.png",
+                        "filename": "nopic_image",
+                        "label": "Varsayılan Katalog Görseli",
+                        "info": "Resmi yüklenmemiş ürünler, kategoriler ve markalar için kullanabileceğiniz varsayılan görsel."
+                    },
+                    "optioned_product_view_type": {
+                        "type": "select",
+                        "default_value": "dropdown",
+                        "options": [
+                            {
+                                "label": "Aşağı açılır liste",
+                                "value": "dropdown"
+                            },
+                            {
+                                "label": "Seçenek listesi (tekil)",
+                                "value": "radiobox"
+                            },
+                            {
+                                "label": "Seçenek listesi (çoğul)",
+                                "value": "radiobox_multiple"
+                            }
+                        ],
+                        "label": "Varyantlı Ürün Gösterim Tipi",
+                        "info": ""
+                    },
+                    "optioned_product_price_view_type": {
+                        "type": "select",
+                        "default_value": "name",
+                        "options": [
+                            {
+                                "label": "Sadece seçenek adı",
+                                "value": "name"
+                            },
+                            {
+                                "label": "KDV dahil",
+                                "value": "name_with_tax_string"
+                            },
+                            {
+                                "label": "Fiyat + KDV",
+                                "value": "name_without_tax_string"
+                            }
+                        ],
+                        "label": "Varyantlı Ürün Fiyat Gösterim Tipi",
+                        "info": "Fiyat gösterim ayarı sadece Seçenek Listesi Çoğul opsiyonu ile beraber kullanılabilir."
+                    },
+                    "brand_view_type": {
+                        "type": "select",
+                        "default_value": "name",
+                        "options": [
+                            {
+                                "label": "İsim",
+                                "value": "name"
+                            },
+                            {
+                                "label": "Marka Logosu",
+                                "value": "logo"
+                            }
+                        ],
+                        "label": "Marka Gösterim Tipi",
+                        "info": "Seçilen kategorilere bağlı olan markalar, buradaki seçiminize göre gösterilecektir."
+                    },
+                    "showcase_repeat_columns": {
+						"type": "select",
+						"default_value": 4,
+						"options": [
+							{
+								"label": "2",
+								"value": 2
+							},
+							{
+								"label": "3",
+								"value": 3
+							},
+							{
+								"label": "4",
+								"value": 4
+							}
+						],
+						"label": "Kategoride Bir Satırdaki Ürün Adedi",
+                        "info": "Hem kategori hem de diğer marka, sponsor, popüler, yeni, indirimli ürünler sayfalarındaki bir satırdaki vitrin sayısını belirler."
+					},
+                    "display_showcase_sorting_options": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Kategoride Bir Satırdaki Ürün Gösterim Butonları",
+                        "info": "Hem kategori hem de diğer marka, sponsor, popüler, yeni, indirimli ürünler sayfalarındaki bir satırdaki vitrin görünüm sayısını belirler. (Örn: 2 li 3 lü 4 lü şeklinde)"
+                    },
+                    "blog_repeat_columns": {
+                        "type": "select",
+                        "default_value": 4,
+                        "options": [
+                            {
+                                "label": "1",
+                                "value": 1
+                            },
+                            {
+                                "label": "2",
+                                "value": 2
+                            },
+                            {
+                                "label": "3",
+                                "value": 3
+                            },
+                            {
+                                "label": "4",
+                                "value": 4
+                            }
+                        ],
+                        "label": "Blog Sayfasında 1 Satırdaki Blog Adedi"
+                    },
+                    "qtytype": {
+                        "type": "select",
+                        "default_value": "plusminus",
+                        "options": [
+                            {
+                                "label": "Aşağı açılır liste",
+                                "value": "select"
+                            },
+                            {
+                                "label": "Metin Kutusu",
+                                "value": "textbox"
+                            },
+                            {
+                                "label": "- Adet +",
+                                "value": "plusminus"
+                            },
+                            {
+                                "label": "Adet Seçimini Kapat",
+                                "value": "none"
+                            }
+                        ],
+                        "label": "Ürün Adet Seçim Tipi"
+                    },
+                    "general_image_ratio": {
+                        "type": "text",
+                        "default_value": "1200/1200",
+                        "label": "Ürün Görsellerinin En-Boy Oranı",
+                        "info": "Ürün görsellerinin en-boy oranını (aspect-ratio) belirlemek, görsellerin sayfa üzerindeki düzenini optimize etmek açısından önemlidir. En-boy oranı, görselin genişlik (width) ve yükseklik (height) değerlerinin birbirine oranını ifade eder. Örneğin, 1/1 oranında bir görsel kare şeklinde, 16/9 oranında bir görsel ise yatay dikdörtgen şeklinde olacaktır. Girmeniz gereken örnek genişlik/yükseklik formatları : 1/1, 1200/800, 600/900, 1.5, 0.75, vb."
+                    },
+                    "display_category_detail": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Kategorilerin Detayda Gösterimi"
+                    },
+                    "display_brand_detail": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Markaların Detayda Gösterimi"
+                    },
+                    "display_collection_detail": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Koleksiyonların Detayda Gösterimi"
+                    },
+                    "display_bread_crumb": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Breadcrumb Kullanımı",
+                        "info": "Kategori ve Marka sayfalarında breadcrumb kullanımını aktif eder. Breadcrumb, web sitelerindeki kullanıcıların konumlarını takip etmelerini sağlayan bir navigasyon öğesidir ve gezdikleri sayfaların hiyerarşik yolunu gösterir."
+                    },
+                    "display_category_logo": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Kategori Logolarının Gösterimi",
+                        "info": "Açık olduğunda kategori listelenen yerlerde, kategori logosu gösterilir."
+                    },
+                    "display_category_subcategories": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Kategoriye Bağlı Alt Kategorilerin Gösterimi",
+                        "info": "Aktif edildiğinde kategoriye bağlı alt kategoriler, o kategorinin ürünleri listelenirken üst kısımda gösterilir."
+                    },
+                    "display_category_brands": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Kategorideki Markaların Gösterimi",
+                        "info": "Bir kategoride ürünleri yer alan markalar, o kategorinin ürünleri listelenirken üst kısımda gösterilir."
+                    },
+                    "display_category_brands_logo_mobile": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Kategori, Marka Logolarının Mobilde Tek Satır Gösterimi",
+                        "info": "Bir kategoride yer alan marka ve kategori logolarının mobil görünümünde tek satır swipe olması."
+                    },
+                    "display_sorting_options": {
+                        "type": "checkbox_group",
+                        "default_value": 1,
+                        "items": [
+                            {
+                                "label": "Fiyat Sıralama",
+                                "value": "display_price_sorting"
+                            },
+                            {
+                                "label": "Çok Değerlendirilenler",
+                                "value": "display_comment_count_sorting"
+                            },
+                            {
+                                "label": "Yüksek Puanlılar",
+                                "value": "display_rank_sorting"
+                            },
+                            {
+                                "label": "Yeni Eklenenler",
+                                "value": "display_product_new_sorting"
+                            },
+                            {
+                                "label": "İndirim Oranı",
+                                "value": "display_product_discount_sorting"
+                            },
+                            {
+                                "label": "Alfabetik Sıralama",
+                                "value": "display_alphabetic_sorting"
+                            }
+                        ],
+                        "label": "Sıralama Seçeneklerinin Kullanımı",
+                        "info": "Kategori ve marka ürünleri ile arama sonuçları sayfalarında ürünlerinizin belirttiğiniz şartlara göre sıralanması opsiyonunu açar. "
+                    },
+                    "display_order_tax_information": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Sipariş aşamalarında KDV Gösterimi",
+                        "info": ""
+                    },
+                    "display_category_or_brand_filter": {
+                        "type": "checkbox",
+                        "default_value": 0,
+                        "label": "Sayfalar için Kategori ve Marka Bazlı Filtreleme",
+                        "info": "Örneğin, indirimli ürünler sayfasında kategori ve marka filtrelemesi yapmanıza imkan verir."
+                    },
+                    "display_sku": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Stok Kodlarının Gösterimi",
+                        "info": "Sistemde, vitrinlerde ve ürün detay sayfalarında stok kodlarının gösterilmesini\/gizlenmesini sağlar."
+                    },
+                    "display_without_tax_price": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "KDV Hariç Fiyat Gösterimi",
+                        "info": ""
+                    },
+                    "display_retailer_comparison_price": {
+                        "type": "checkbox",
+                        "default_value": 0,
+                        "label": "Bayilere Ürünlerin Ana Fiyatının da Gösterilmesi",
+                        "info": ""
+                    },
+                    "display_product_lowest_price": {
+                        "type": "checkbox",
+                        "default_value": 0,
+                        "label": "En Düşük Taksit Miktarı Gösterimi",
+                        "info": "Ürün detaylı sayfasında sistemde aktif pos bilgisine göre kredi kartı oranları ve taksit sayısına göre en düşük taksit miktarının gösterilmesini sağlar.Eğer 0 TL ise göstermez. Örn: \"23 TL'den başlayan takistlerle!!\""
+                    },
+                    "display_cargo_buttons": {
+						"type": "checkbox",
+						"default_value": 1,
+						"label": "Ürün Kargo Stok Butonlarının Gösterimi",
+						"info": "Sistemde, vitrinlerde ve ürün detay sayfalarında kargo stok butonlarının gösterilmesini\/gizlenmesini sağlar."
+                    },
+					"display_user_buttons": {
+						"type": "checkbox",
+						"default_value": 1,
+						"label": "Ürün Kullanıcı Butonlarının Gösterimi",
+						"info": "Sistemde ürün detay sayfalarında kullanıcı favorilere ekle, yorum yap, tavsiye et, fiyatı düşünce haber, paylaş butonları ve karşılaştır butonunun tümünün gösterilmesini\/gizlenmesini sağlar."
+                    },
+					"display_favori_buttons": {
+						"type": "checkbox",
+						"default_value": 1,
+						"label": "Ürün Favorilere Ekle Buton Gösterimi",
+						"info": "Sistemde, vitrinlerde ve ürün detay sayfalarında favorilere ekle butonunun gösterilmesini\/gizlenmesini sağlar."
+                    },
+					"display_comment_buttons": {
+						"type": "checkbox",
+						"default_value": 1,
+						"label": "Ürün Yorum Yap Buton Gösterimi",
+						"info": "Sistemde ürün detay sayfalarında yorum yap butonunun gösterilmesini\/gizlenmesini sağlar."
+                    },
+					"display_recommend_buttons": {
+						"type": "checkbox",
+						"default_value": 1,
+						"label": "Ürün Tavsiye Et Buton Gösterimi",
+						"info": "Sistemde ürün detay sayfalarında tavsiye et butonunun gösterilmesini\/gizlenmesini sağlar."
+                    },
+					"display_social_share_button": {
+						"type": "checkbox",
+						"default_value": 1,
+						"label": "Ürün Paylaşım Butonlarının Gösterimi",
+						"info": "Sistemde ürün detay sayfalarında sosyal paylaş butonlarının gösterilmesini\/gizlenmesini sağlar."
+					},
+					"display_compare_button": {
+						"type": "checkbox",
+						"default_value": 0,
+						"label": "Ürün Karşılaştırma Butonunun Kullanımı",
+						"info": "Sistemde, vitrinlerde ve ürün detay sayfalarındaki ürünlerin birbiri arasında kıyaslamanızı, karşılaştırmanızı sağlayan butonun gösterilmesini\/gizlenmesini sağlar."
+					},
+                    "display_product_attributes": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Ürün Detayda Ürün Özelliklerinin Gösterimi",
+                        "info": ""
+                    },
+                    "use_facebook_login": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Facebook Login Sistemi",
+                        "info": "Facebook üyeliği üzerinden sisteme üye olma özelliğidir."
+                    },
+                    "use_google_login": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Google Hesabı ile Login Sistemi",
+                        "info": "Google hesabı üzerinden sisteme üye olma özelliğidir."
+                    },
+                    "use_search_auto_complete": {
+                        "type": "checkbox",
+                        "default_value": 0,
+                        "label": "Otomatik Tamamlama Sistemi",
+                        "info": "Aktif edildiğinde, sağ ve üst blok arama kısımlarında Otomatik Tamamlama Özelliği açılır."
+                    },
+                    "use_rich_snippets": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Rich Snippets Kullanımı",
+                        "info": "Google aramalarında ürününüze ait özel bilgilerin görünmesini sağlar."
+                    },
+                    "detail_search_form": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Detaylı Arama Formunun Gösterimi",
+                        "info": "Arama sonuçları sayfasında gelen “Detaylı Arama” formunu bu ayardan gizleyebilir ya da gösterebilirsiniz."
+                    },
+                    "cart_fancybox": {
+                        "type": "checkbox",
+                        "default_value": 0,
+                        "label": "Sepet Özetinin Lightboxta Gösterimi",
+                        "info": "Sepete Ekleye tıklandıktan sonra sepete eklenen ürünlerin popupta açılmasını sağlar."
+                    },
+                    "product_detail_mobile_first_tab": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Mobilde Ürün Bilgisinin Varsayılan Gösterimi",
+                        "info": "Mobil ürün detay sayfasında ürün bilgisi sekmesinin açık ya da kapalı gelmesini sağlar."
+                    },
+                    "cart_delete_check": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Sepetten Ürün Silme Uyarısı",
+                        "info": "Kullanıcılarınıza, alışveriş sepetinden ürün silerken uyarı çıkmasını sağlar."
+                    },
+                    "scroll_top": {
+                        "type": "checkbox",
+                        "default_value": 0,
+                        "label": "Yukarı Çık Butonunun Varsayılan Gösterimi",
+                        "info": "Yukarı çık butonunun açık ya da kapalı gelmesini sağlar."
+                    },
+                    "display_image_cover": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Görsellerin Otomatik Boyutlandırılması",
+                        "info": "Resimlerin genişliği, bulundukları kutuların içerik alanlarını tamamen kapsayacak şekilde doldurulur."
+                    },
+                    "idea_popup_bar_control": {
+                        "type": "checkbox",
+                        "default_value": 0,
+                        "label": "Standart popup&bar kullanımının mobilde gösterimi",
+                        "info": "Popup&Bar yönetiminden eklenen bar satırlarının mobilde varsayılan gösterimi kapalı olarak gelmektedir. Mobilde de göstermek için bu ayarı aktif edebilirsiniz."
+                    },
+					"product_detail_page_tabs": {
+						"type": "checkbox_group",
+						"default_value": 1,
+						"items": [
+							{
+								"label": "Ürün Yorumları",
+								"value": "display_product_comments"
+							},
+							{
+								"label": "Soru & Cevap",
+								"value": "display_product_questions"
+							},
+							{
+								"label": "Taksit Seçenekleri",
+								"value": "display_payment_options"
+							},
+							{
+								"label": "Önerileriniz",
+								"value": "display_product_feeds"
+							},
+							{
+								"label": "Özel Bilgi Alanları",
+								"value": "display_special_information_area"
+							},
+							{
+								"label": "Alışveriş Deneyimi",
+								"value": "display_shopping_experiences"
+							}
+						],
+						"label": "Ürün İnceleme Sayfası Sekmeleri",
+						"info": "Ürün inceleme sayfasında görüntülenen sekmeleri açıp kapatabilirsiniz"
+					}
+                }
+            },
+            {
+                "name": "Footer",
+                "settings": {
+                    "footer_logo": {
+                        "type": "image",
+                        "default_value": "",
+                        "filename": "footer_logo",
+                        "label": "Footer Logo"
+                    },
+                    "footer_description": {
+                        "type": "textarea",
+                        "default_value": "",
+                        "label": "Footer Açıklama"
+                    },
+                    "footer_links": {
+                        "type": "codeeditor",
+                        "default_value": "",
+                        "label": "Footer Menüleri"
+                    },
+                    "footer_menu_type": {
+                        "type": "select",
+                        "default_value": "true",
+                        "options": [
+                            {
+                                "label": "Akordiyon",
+                                "value": "accordion"
+                            },
+                            {
+                                "label": "Liste",
+                                "value": "list"
+                            }
+                        ],
+                        "label": "Footer menülerinin mobil görünümü"
+                    },
+                    "copyright": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Copyright Yazısı"
+                    },
+                    "footer_ssl_image": {
+                        "type": "image",
+                        "default_value": "",
+                        "filename": "footer_ssl_image",
+                        "label": "Footer SSL Resmi"
+                    }
+                }
+            },
+            {
+                "name": "Sosyal Ağ & İletişim",
+                "settings": {
+                    "facebook": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Facebook Adresi",
+                        "info": "Bu alan boş bırakıldığında ikonu görünmeyecektir"
+                    },
+                    "twitter": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "X Adresi",
+                        "info": "Bu alan boş bırakıldığında ikonu görünmeyecektir"
+                    },
+                    "instagram": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Instagram Adresi",
+                        "info": "Bu alan boş bırakıldığında ikonu görünmeyecektir"
+                    },
+                    "youtube": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Youtube Adresi",
+                        "info": "Bu alan boş bırakıldığında ikonu görünmeyecektir"
+                    },
+                    "pinterest": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Pinterest Adresi",
+                        "info": "Bu alan boş bırakıldığında ikonu görünmeyecektir"
+                    },
+                    "linkedin": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Linkedin Adresi",
+                        "info": "Bu alan boş bırakıldığında ikonu görünmeyecektir"
+                    },
+                    "whatsapp": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Whatsapp Numarası",
+                        "info": "Rakamları ayırmak için sadece boşluk bırakılabilir (örn: 0555 555 55 55). Bu alan boş bırakıldığında ikonu görünmeyecektir"
+                    }
+                }
+            },
+            {
+                "name": "Tema Dil Değişkenleri",
+                "settings": {
+                    "search_placeholder": {
+                        "type": "text",
+                        "default_value": "Ürünün adını ya da stok kodunu yazınız",
+                        "label": "Arama Metni"
+                    },
+                    "search_button": {
+                        "type": "text",
+                        "default_value": "ARA",
+                        "label": "Arama Butonu Metni"
+                    },
+                    "user_login": {
+                        "type": "text",
+                        "default_value": "Giriş Yap",
+                        "label": "Giriş Yap"
+                    },
+                    "user_login_title": {
+                        "type": "text",
+                        "default_value": "Yeni Üyelik",
+                        "label": "Yeni Üyelik"
+                    },
+                    "user_signup": {
+                        "type": "text",
+                        "default_value": "Hesabım",
+                        "label": "Hesabım"
+                    },
+                    "user_signup_title": {
+                        "type": "text",
+                        "default_value": "Çıkış Yap",
+                        "label": "Çıkış Yap"
+                    },
+                    "user_menu_title": {
+                        "type": "text",
+                        "default_value": "Hoş Geldiniz",
+                        "label": "Açılır Üye Alanı Başlığı"
+                    },
+                    "user_menu_subtitle": {
+                        "type": "text",
+                        "default_value": "Hızlı ve güvenli alışverişe giriş yapın!",
+                        "label": "Açılır Üye Alanı Alt Başlığı"
+                    },
+                    "user_login_email": {
+                        "type": "text",
+                        "default_value": "E-posta Adresiniz",
+                        "label": "E-mail Metni"
+                    },
+                    "user_login_pass": {
+                        "type": "text",
+                        "default_value": "Parolanız",
+                        "label": "Şifre Metni"
+                    },
+                    "user_login_button": {
+                        "type": "text",
+                        "default_value": "Giriş Yap",
+                        "label": "Giriş Yap Butonu"
+                    },
+                    "user_menu_bottom_title": {
+                        "type": "text",
+                        "default_value": "Henüz Üye Değil Misiniz?",
+                        "label": "Açılır Üye Alanı Aksiyon Başlığı"
+                    },
+                    "user_menu_bottom_subtitle": {
+                        "type": "text",
+                        "default_value": "Kolayca üye olabilirsiniz!",
+                        "label": "Açılır Üye Alanı Aksiyon Alt Başlığı"
+                    },
+                    "user_signup_button": {
+                        "type": "text",
+                        "default_value": "Hemen Üye Ol",
+                        "label": "Üye Ol Butonu"
+                    },
+                    "user_signup_facebook_button": {
+                        "type": "text",
+                        "default_value": "Facebook ile Bağlan",
+                        "label": "Facebook ile Bağlan Butonu"
+                    },
+                    "user_signup_google_button": {
+                        "type": "text",
+                        "default_value": "Google ile Bağlan",
+                        "label": "Google ile Bağlan Butonu"
+                    },
+                    "user_dear": {
+                        "type": "text",
+                        "default_value": "Sn.",
+                        "label": "Sayın Metni"
+                    },
+                    "user_member_index": {
+                        "type": "text",
+                        "default_value": "Hesap Bilgileri",
+                        "label": "Hesap Bilgileri Sayfası"
+                    },
+                    "user_member_order_list": {
+                        "type": "text",
+                        "default_value": "Siparişlerim",
+                        "label": "Siparişlerim Sayfası"
+                    },
+                    "user_member_address_list": {
+                        "type": "text",
+                        "default_value": "Adres Defteri",
+                        "label": "Adres Defteri Sayfası"
+                    },
+                    "user_member_bank_transfer": {
+                        "type": "text",
+                        "default_value": "Havale Bildirimi",
+                        "label": "Havale Bildirimi Sayfası"
+                    },
+                    "user_member_profile": {
+                        "type": "text",
+                        "default_value": "Üye Bilgisi Güncelleme",
+                        "label": "Üye Bilgisi Güncelleme Sayfası"
+                    },
+                    "user_member_point_list": {
+                        "type": "text",
+                        "default_value": "Hediye Çekleri & Puan",
+                        "label": "Hediye Çekleri & Puan Sayfası"
+                    },
+                    "user_member_favourite_list": {
+                        "type": "text",
+                        "default_value": "Favori Ürünleri Listele",
+                        "label": "Favori Ürünleri Sayfası"
+                    },
+                    "user_logout": {
+                        "type": "text",
+                        "default_value": "Çıkış Yap",
+                        "label": "Açılır Çıkış Yap"
+                    },
+                    "login_form_please": {
+                        "type": "text",
+                        "default_value": "Lütfen",
+                        "label": "Üye Giriş Uyarısı Lütfen +"
+                    },
+                    "login_form_enter": {
+                        "type": "text",
+                        "default_value": "giriniz",
+                        "label": "Üye Giriş Uyarısı + giriniz"
+                    },
+                    "login_form_format": {
+                        "type": "text",
+                        "default_value": "uygun formatta olmalıdır",
+                        "label": "Üye Giriş Uyarısı + uygun formatta olmalıdır"
+                    },
+                    "login_form_maxlenght_255": {
+                        "type": "text",
+                        "default_value": "en fazla 255 karakter olmalıdır",
+                        "label": "Üye Giriş Uyarısı + en fazla 255 karakter olmalıdır"
+                    },
+                    "login_form_minlenght_2": {
+                        "type": "text",
+                        "default_value": "en az 2 karakter olmalıdır",
+                        "label": "Üye Giriş Uyarısı + en az 2 karakter olmalıdır"
+                    },
+                    "cart_title": {
+                        "type": "text",
+                        "default_value": "Sepetim",
+                        "label": "Sepet Butonu"
+                    },
+                    "cart_popup_title": {
+                        "type": "text",
+                        "default_value": "Alışveriş Sepeti",
+                        "label": "Açılır Sepet Başlığı"
+                    },
+                    "cart_popup_all_delete": {
+                        "type": "text",
+                        "default_value": "Sepeti Boşalt",
+                        "label": "Sepeti Boşalt"
+                    },
+                    "cart_popup_subtitle_1": {
+                        "type": "text",
+                        "default_value": "Sepetinizde",
+                        "label": "Sepetinizde +"
+                    },
+                    "cart_popup_subtitle_2": {
+                        "type": "text",
+                        "default_value": "ürün",
+                        "label": "+ ürün"
+                    },
+                    "cart_popup_subtitle_3": {
+                        "type": "text",
+                        "default_value": "bulunmaktadır",
+                        "label": "+ bulunmaktadır"
+                    },
+                    "cart_popup_total_title": {
+                        "type": "text",
+                        "default_value": "Sepet Toplamı",
+                        "label": "Sepet Toplamı"
+                    },
+                    "cart_popup_buy_button": {
+                        "type": "text",
+                        "default_value": "Ödeme Yap",
+                        "label": "Sepete Git Butonu"
+                    },
+                    "cart_popup_continue_button": {
+                        "type": "text",
+                        "default_value": "Alışverişe Devam Et",
+                        "label": "Alışverişe Devam Et Butonu"
+                    },
+                    "cart_popup_empty_title": {
+                        "type": "text",
+                        "default_value": "Sepetinizde ürün bulunmamaktadır.",
+                        "label": "Sepetinizde ürün bulunmamaktadır"
+                    },
+                    "cart_popup_start_shopping_button": {
+                        "type": "text",
+                        "default_value": "Alışverişe Başla",
+                        "label": "Alışverişe Başla Butonu"
+                    },
+                    "cart_delete_title": {
+                        "type": "text",
+                        "default_value": "Ürün Sepetten Silinecektir!",
+                        "label": "Sepet Ürün Silme Onay Başlığı"
+                    },
+                    "cart_delete_negative": {
+                        "type": "text",
+                        "default_value": "İptal",
+                        "label": "Sepet Ürün Silme İptal Butonu"
+                    },
+                    "cart_delete_positive": {
+                        "type": "text",
+                        "default_value": "Ürünü Sil",
+                        "label": "Sepet Ürün Silme Onay Butonu"
+                    },
+                    "cart_limit_error_message": {
+                        "type": "text",
+                        "default_value": "Bu üründeki max stok adedine ulaşılmıştır, daha fazla eklenemez.",
+                        "label": "Sepet Ürün Limit Uyarı Mesajı"
+                    },
+                    "navigation_showall": {
+                        "type": "text",
+                        "default_value": "Tümünü Göster",
+                        "label": "Navigasyon Tümünü Göster"
+                    },
+                    "mobile_categories_goback": {
+                        "type": "text",
+                        "default_value": "Geri Dön",
+                        "label": "Mobile Navigasyon Geri Dön"
+                    },
+                    "user_login_page_title": {
+                        "type": "text",
+                        "default_value": "Giriş Yap",
+                        "label": "Login Sayfası Giriş Yap Metni"
+                    },
+                    "user_login_page_buton_title": {
+                        "type": "text",
+                        "default_value": "Giriş Yap",
+                        "label": "Login Sayfası Birincil Buton Metni"
+                    },
+                    "user_signup_page_title": {
+                        "type": "text",
+                        "default_value": "Henüz Üye Değil Misiniz?",
+                        "label": "Login Sayfası Üye Ol Metni"
+                    },
+                    "user_signup_page_button_title": {
+                        "type": "text",
+                        "default_value": "Hemen Üye Ol",
+                        "label": "Login Sayfası Hemen Üye Ol Metni"
+                    },
+                    "user_signup_page_facebook_title": {
+                        "type": "text",
+                        "default_value": "Facebook ile Bağlan",
+                        "label": "Login Sayfası Facebook İle Bağlan Metni"
+                    },
+                    "user_signup_page_google_title": {
+                        "type": "text",
+                        "default_value": "Google ile Bağlan",
+                        "label": "Login Sayfası Google İle Bağlan Metni"
+                    },
+                    "user_signup_page_not_login_title": {
+                        "type": "text",
+                        "default_value": "Üye Olmadan Devam Et",
+                        "label": "Login Sayfası Üye Olmadan Devam Et Metni"
+                    },
+                    "label_new": {
+                        "type": "text",
+                        "default_value": "Yeni",
+                        "label": "Yeni Etiketi"
+                    },
+                    "label_soldout": {
+                        "type": "text",
+                        "default_value": "Tükendi",
+                        "label": "Tükendi Etiketi"
+                    },
+                    "label_digital": {
+                        "type": "text",
+                        "default_value": "Dijital",
+                        "label": "Dijital Etiketi"
+                    },
+                    "showcase_addtocart_button": {
+                        "type": "text",
+                        "default_value": "Sepete Ekle",
+                        "label": "Vitrin Sepete Ekle Butonu"
+                    },
+                    "showcase_nostock_button": {
+                        "type": "text",
+                        "default_value": "Stokta Yok",
+                        "label": "Vitrin Stokta Yok Butonu"
+                    },
+                    "addtocart_button": {
+                        "type": "text",
+                        "default_value": "Sepete Ekle",
+                        "label": "Sepete Ekle Butonu"
+                    },
+                    "nostock_button": {
+                        "type": "text",
+                        "default_value": "Stokta Yok",
+                        "label": "Stokta Yok Butonu"
+                    },
+                    "remindme_button": {
+                        "type": "text",
+                        "default_value": "Gelince Haber Ver",
+                        "label": "Gelince Haber Ver Butonu"
+                    },
+                    "detail_category_text": {
+                        "type": "text",
+                        "default_value": "kategori etiketine sahip diğer ürünler",
+                        "label": "Ürün Detay Kategori Metni"
+                    },
+                    "detail_brand_text": {
+                        "type": "text",
+                        "default_value": "marka etiketine sahip diğer ürünler",
+                        "label": "Ürün Detay Marka Metni"
+                    },
+                    "detail_label_text": {
+                        "type": "text",
+                        "default_value": "etiketine sahip diğer ürünler",
+                        "label": "Ürün Detay Etiket Metni"
+                    },
+                    "product_comment_point_text": {
+                        "type": "text",
+                        "default_value": "Puan",
+                        "label": "Detay Yorumları Puan Metni"
+                    },
+                    "product_comment_text": {
+                        "type": "text",
+                        "default_value": "Yorum",
+                        "label": "Detay Yorumları Yorum Metni"
+                    },
+                    "fancybox_share": {
+                        "type": "text",
+                        "default_value": "Ürünü Paylaş",
+                        "label": "Ürün Detay Açılır Görsel Paylaş Butonu"
+                    },
+                    "promotion_title": {
+                        "type": "text",
+                        "default_value": "Promosyonlar",
+                        "label": "Promosyonlar"
+                    },
+                    "chosen_promotion": {
+                        "type": "text",
+                        "default_value": "Promosyon Seçildi",
+                        "label": "Promosyon Seçildi"
+                    },
+                    "choose_promotion": {
+                        "type": "text",
+                        "default_value": "Promosyon Seç",
+                        "label": "Promosyon Seç"
+                    },
+                    "tab_product_info": {
+                        "type": "text",
+                        "default_value": "Ürün Bilgisi",
+                        "label": "Ürün Bilgisi"
+                    },
+                    "tab_product_comments": {
+                        "type": "text",
+                        "default_value": "Yorumlar",
+                        "label": "Yorumlar"
+                    },
+                    "tab_product_questions": {
+                        "type": "text",
+                        "default_value": "Soru & Cevap",
+                        "label": "Soru & Cevap"
+                    },
+                    "tab_product_payment_options": {
+                        "type": "text",
+                        "default_value": "Taksit Seçenekleri",
+                        "label": "Taksit Seçenekleri"
+                    },
+                    "tab_product_feeds": {
+                        "type": "text",
+                        "default_value": "Önerileriniz",
+                        "label": "Önerileriniz"
+                    },
+					"tab_shopping_experiences": {
+						"type": "text",
+						"default_value": "Alışveriş Deneyimi",
+						"label": "Alışveriş Deneyimi"
+					},
+                    "added_to_cart": {
+                        "type": "text",
+                        "default_value": "SEPETİNİZE EKLENMİŞTİR",
+                        "label": "Sepetinize Eklenmiştir"
+                    },
+                    "user_add_my_favorites": {
+                        "type": "text",
+                        "default_value": "Favorilerime Ekle",
+                        "label": "Favorilerime Ekle"
+                    },
+                    "user_favorite_product": {
+                        "type": "text",
+                        "default_value": "Favori Ürün",
+                        "label": "Favori Ürün"
+                    },
+                    "user_recommend_product": {
+                        "type": "text",
+                        "default_value": "Tavsiye Et",
+                        "label": "Tavsiye Et"
+                    },
+                    "user_add_comment": {
+                        "type": "text",
+                        "default_value": "Yorum Yaz",
+                        "label": "Yorum Yaz"
+                    },
+                    "user_price_warning": {
+                        "type": "text",
+                        "default_value": "Fiyatı Düşünce Haber Ver",
+                        "label": "Fiyatı Düşünce Haber Ver"
+                    },
+                    "user_share": {
+                        "type": "text",
+                        "default_value": "Paylaş",
+                        "label": "Paylaş"
+                    },
+                    "language_options": {
+                        "type": "text",
+                        "default_value": "Dil Seçenekleri",
+                        "label": "Dil Seçenekleri"
+                    },
+                    "currency_options": {
+                        "type": "text",
+                        "default_value": "Para Birimi",
+                        "label": "Para Birimi"
+                    },
+                    "combined_products": {
+                        "type": "text",
+                        "default_value": "Bulunduğu Kombinler",
+                        "label": "Kombin Ürünler"
+                    },
+                    "combine_addtocart": {
+                        "type": "text",
+                        "default_value": "SEPETE EKLE",
+                        "label": "Sepete Ekle (Kombin)"
+                    },
+                    "combine_incart": {
+                        "type": "text",
+                        "default_value": "ÜRÜN SEPETİNİZDE",
+                        "label": "Ürün Sepetinizde (Kombin)"
+                    },
+                    "combine_remind_me": {
+                        "type": "text",
+                        "default_value": "GELİNCE HABER VER",
+                        "label": "Gelince Haber Ver (Kombin)"
+                    },
+                    "combine_addalltocart": {
+                        "type": "text",
+                        "default_value": "TÜMÜNÜ SEPETE EKLE",
+                        "label": "Tümünü Sepete Ekle (Kombin)"
+                    },
+                    "similar_products": {
+                        "type": "text",
+                        "default_value": "Benzer Ürünler",
+                        "label": "Benzer Ürünler Başlığı"
+                    },
+                    "similar_products_sub": {
+                        "type": "text",
+                        "default_value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+                        "label": "Benzer Ürünler Alt Başlığı"
+                    },
+                    "offered_products": {
+                        "type": "text",
+                        "default_value": "Tavsiye Ürünler",
+                        "label": "Tavsiye Ürünler Başlığı"
+                    },
+                    "offered_products_sub": {
+                        "type": "text",
+                        "default_value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+                        "label": "Tavsiye Ürünler Alt Başlığı"
+                    },
+                    "horizontal_filter_menu_title": {
+                        "type": "text",
+                        "default_value": "Filtrele",
+                        "label": "Yatay Filtre Başlığı"
+                    },
+                    "horizontal_filter_menu_clear": {
+                        "type": "text",
+                        "default_value": "Tümünü Kaldır",
+                        "label": "Yatay Filtre Tümünü Kaldır"
+                    },
+                    "horizontal_filter_menu_choose": {
+                        "type": "text",
+                        "default_value": "Seçiminiz",
+                        "label": "Yatay Filtre Seçiminiz"
+                    },
+                    "product_category_list_header": {
+                        "type": "text",
+                        "default_value": "İlgili Alt Kategoriler",
+                        "label": "Alt Kategoriler Metni"
+                    },
+                    "product_brand_list_header": {
+                        "type": "text",
+                        "default_value": "Markalar",
+                        "label": "Markalar Metni"
+                    },
+                    "mobile_navigation_title": {
+                        "type": "text",
+                        "default_value": "Menü",
+                        "label": "Mobil Menü Başlık"
+                    },
+                    "mobile_navigation_social_title": {
+                        "type": "text",
+                        "default_value": "Bizi Takip Edin",
+                        "label": "Mobil Bizi Takip Edin Başlık"
+                    }
+                }
+            },
+            {
+                "name": "Renk Ayarları",
+                "settings": {
+                    "color_primary": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Tema Birincil Rengi"
+                    },
+                    "header_footer_background_color": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Header Footer Zemin Rengi"
+                    },
+                    "color_text_discount_label": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "İndirimli Etiketi Yazı Rengi"
+                    },
+                    "color_background_discount_label": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "İndirimli Etiketi Arkaplan Rengi"
+                    },
+                    "color_text_new_label": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Yeni Etiketi Yazı Rengi"
+                    },
+                    "color_background_new_label": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Yeni Etiketi Arkaplan Rengi"
+                    },
+                    "color_gift_label": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Hediyeli Etiketi Etiket Rengi"
+                    },
+                    "color_text_digital_label": {
+                        "type": "colorpicker",
+                        "default_value": "#ffffff",
+                        "label": "Dijital Etiketi Yazı Rengi"
+                    },
+                    "color_background_digital_label": {
+                        "type": "colorpicker",
+                        "default_value": "#4285F4",
+                        "label": "Dijital Etiketi Arkaplan Rengi"
+                    }
+                }
+            },
+            {
+                "name": "Header",
+                "settings": {
+                    "header_top_bar_check": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Header Üst Bar Durumu"
+                    },
+                    "header_top_bar_text": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Header Üst Bar Yazısı"
+                    }
+                }
+            },
+            {
+                "name": "Tema Slider",
+                "group": {
+                    "type": "tab",
+                    "values": [
+                        {
+                            "name": "Slider Ayarları",
+                            "settings": {
+                                "slide_status": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Slider Durumu"
+                                },
+                                "slide_varyant": {
+                                    "type": "select",
+                                    "default_value": "true",
+                                    "options": [
+                                        {
+                                            "label": "Tema Slider",
+                                            "value": "themeslider"
+                                        },
+                                        {
+                                            "label": "Slider Yönetimi",
+                                            "value": "slidersystem"
+                                        }
+                                    ],
+                                    "label": "Varsayılan Slider Sistemi",
+                                    "info": "Anasayfa slider alanında 'Tema Slider' yerine Tasarım Ayarları - Slider Yönetimi sayfasındaki 'default' sliderı kullanmak için 'Slider Yönetimi'ni seçebilirsiniz."
+                                },
+                                "slide_autoplay": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Otomatik Başlasın mı?"
+                                },
+                                "slide_mode": {
+                                    "type": "select",
+                                    "default_value": "slide",
+                                    "options": [
+                                        {
+                                            "label": "Kayma Efekti",
+                                            "value": "slide"
+                                        },
+                                        {
+                                            "label": "Kaybolma Efekti",
+                                            "value": "fade"
+                                        }
+                                    ],
+                                    "label": "Geçiş Tipi"
+                                },
+                                "slide_delay": {
+                                    "type": "text",
+                                    "default_value": 6000,
+                                    "label": "Resmin Görüntülenme Süresi"
+                                },
+                                "slide_speed": {
+                                    "type": "text",
+                                    "default_value": "1000",
+                                    "label": "Resmin Değişme Süresi"
+                                },
+                                "slider_title_size": {
+                                    "type": "select",
+                                    "default_value": "large",
+                                    "options": [
+                                        {
+                                            "label": "Küçük",
+                                            "value": "small"
+                                        },
+                                        {
+                                            "label": "Orta",
+                                            "value": "normal"
+                                        },
+                                        {
+                                            "label": "Büyük",
+                                            "value": "large"
+                                        }
+                                    ],
+                                    "label": "Slider Başlık Boyutu"
+                                },
+                                "slider_content_size": {
+                                    "type": "select",
+                                    "default_value": "normal",
+                                    "options": [
+                                        {
+                                            "label": "Küçük",
+                                            "value": "small"
+                                        },
+                                        {
+                                            "label": "Orta",
+                                            "value": "normal"
+                                        },
+                                        {
+                                            "label": "Büyük",
+                                            "value": "large"
+                                        }
+                                    ],
+                                    "label": "Slider Metin Boyutu"
+                                },
+                                "slider_button_size": {
+                                    "type": "select",
+                                    "default_value": "normal",
+                                    "options": [
+                                        {
+                                            "label": "Küçük",
+                                            "value": "small"
+                                        },
+                                        {
+                                            "label": "Orta",
+                                            "value": "normal"
+                                        },
+                                        {
+                                            "label": "Büyük",
+                                            "value": "large"
+                                        }
+                                    ],
+                                    "label": "Slider Button Boyutu"
+                                },
+                                "slider_button_type": {
+                                    "type": "select",
+                                    "default_value": "radius",
+                                    "options": [
+                                        {
+                                            "label": "Düz",
+                                            "value": "flat"
+                                        },
+                                        {
+                                            "label": "Oval",
+                                            "value": "radius"
+                                        },
+                                        {
+                                            "label": "Yuvarlak",
+                                            "value": "tube"
+                                        }
+                                    ],
+                                    "label": "Slider Button Tipi"
+                                },
+                                "slider_arrows": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "İleri-Geri Butonları Gösterimi"
+                                },
+                                "slider_arrows_color": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "İleri-Geri Butonları Rengi"
+                                },
+                                "slider_dots": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Sayfalama Gösterimi"
+                                },
+                                "slider_dots_text": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Sayfalamada Sayfa Sayısı"
+                                },
+                                "slider_dots_active_color": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Aktif Sayfa Rengi"
+                                },
+                                "slider_dots_passive_color": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Pasif Sayfa Rengi"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Slide Sıralama",
+                            "settings": {
+                                "slider_order_1": {
+                                    "type": "text",
+                                    "default_value": 1,
+                                    "label": "Slide 1 Sıra"
+                                },
+                                "slider_order_2": {
+                                    "type": "text",
+                                    "default_value": "2",
+                                    "label": "Slide 2 Sıra"
+                                },
+                                "slider_order_3": {
+                                    "type": "text",
+                                    "default_value": "3",
+                                    "label": "Slide 3 Sıra"
+                                },
+                                "slider_order_4": {
+                                    "type": "text",
+                                    "default_value": "4",
+                                    "label": "Slide 4 Sıra"
+                                },
+                                "slider_order_5": {
+                                    "type": "text",
+                                    "default_value": "5",
+                                    "label": "Slide 5 Sıra"
+                                },
+                                "slider_order_6": {
+                                    "type": "text",
+                                    "default_value": "6",
+                                    "label": "Slide 6 Sıra"
+                                },
+                                "slider_order_7": {
+                                    "type": "text",
+                                    "default_value": "7",
+                                    "label": "Slide 7 Sıra"
+                                },
+                                "slider_order_8": {
+                                    "type": "text",
+                                    "default_value": "8",
+                                    "label": "Slide 8 Sıra"
+                                },
+                                "slider_order_9": {
+                                    "type": "text",
+                                    "default_value": "9",
+                                    "label": "Slide 9 Sıra"
+                                },
+                                "slider_order_10": {
+                                    "type": "text",
+                                    "default_value": "10",
+                                    "label": "Slide 10 Sıra"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Slide 1",
+                            "settings": {
+                                "slider_status_1": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Slide Pasif - Aktif"
+                                },
+                                "slider_url_1": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_1",
+                                    "label": "Slide Resmi",
+                                    "info": ""
+                                },
+                                "slider_link_1": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Linki"
+                                },
+                                "slider_target_1": {
+                                    "type": "checkbox",
+                                    "default_value": 0,
+                                    "label": "Linki Yeni Sekmede Aç",
+                                    "info": ""
+                                },
+                                "slider_color_1": {
+                                    "type": "colorpicker",
+                                    "default_value": "",
+                                    "label": "Arkaplan Rengi",
+                                    "info": ""
+                                },
+                                "slider_type_1": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "İçerik Solda, Küçük Resim Sağda",
+                                            "value": 1
+                                        },
+                                        {
+                                            "label": "Küçük Resim Solda, İçerik Sağda",
+                                            "value": 2
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Dar",
+                                            "value": 3
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Geniş",
+                                            "value": 4
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Dar",
+                                            "value": 5
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Geniş",
+                                            "value": 6
+                                        }
+                                    ],
+                                    "label": "Slide Yapısı"
+                                },
+                                "slider_align_1": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "Ortalı",
+                                            "value": "text-lg-center"
+                                        },
+                                        {
+                                            "label": "Sola Dayalı",
+                                            "value": "text-lg-left"
+                                        },
+                                        {
+                                            "label": "Sağa Dayalı",
+                                            "value": "text-lg-right"
+                                        }
+                                    ],
+                                    "label": "Slide Yazı Düzeni"
+                                },
+                                "slider_padding_top_1": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Üst Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda üstten alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_bottom_1": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Alt Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda alttan alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_horizontal_1": {
+                                    "type": "text",
+                                    "default_value": "50",
+                                    "label": "Slide İçerik Yatay Boşluk"
+                                },
+                                "slider_title_1": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Başlık Yazısı"
+                                },
+                                "slider_title_color_1": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Başlık Rengi"
+                                },
+                                "slider_content_1": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Metin Yazısı"
+                                },
+                                "slider_content_color_1": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Metin Rengi"
+                                },
+                                "slider_button_1": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Button Yazısı"
+                                },
+                                "slider_button_bg_color_1": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Arkaplan Rengi"
+                                },
+                                "slider_button_text_color_1": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Text Rengi"
+                                },
+                                "slider_picture_1": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_picture_1",
+                                    "label": "Slide Küçük Resmi"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Slide 2",
+                            "settings": {
+                                "slider_status_2": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Slide Pasif - Aktif"
+                                },
+                                "slider_url_2": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_2",
+                                    "label": "Slide Resmi",
+                                    "info": ""
+                                },
+                                "slider_link_2": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Linki"
+                                },
+                                "slider_target_2": {
+                                    "type": "checkbox",
+                                    "default_value": 0,
+                                    "label": "Linki Yeni Sekmede Aç",
+                                    "info": ""
+                                },
+                                "slider_color_2": {
+                                    "type": "colorpicker",
+                                    "default_value": "",
+                                    "label": "Arkaplan Rengi",
+                                    "info": ""
+                                },
+                                "slider_type_2": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "İçerik Solda, Küçük Resim Sağda",
+                                            "value": 1
+                                        },
+                                        {
+                                            "label": "Küçük Resim Solda, İçerik Sağda",
+                                            "value": 2
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Dar",
+                                            "value": 3
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Geniş",
+                                            "value": 4
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Dar",
+                                            "value": 5
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Geniş",
+                                            "value": 6
+                                        }
+                                    ],
+                                    "label": "Slide Yapısı"
+                                },
+                                "slider_align_2": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "Ortalı",
+                                            "value": "text-lg-center"
+                                        },
+                                        {
+                                            "label": "Sola Dayalı",
+                                            "value": "text-lg-left"
+                                        },
+                                        {
+                                            "label": "Sağa Dayalı",
+                                            "value": "text-lg-right"
+                                        }
+                                    ],
+                                    "label": "Slide Yazı Düzeni"
+                                },
+                                "slider_padding_top_2": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Üst Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda üstten alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_bottom_2": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Alt Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda alttan alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_horizontal_2": {
+                                    "type": "text",
+                                    "default_value": "50",
+                                    "label": "Slide İçerik Yatay Boşluk"
+                                },
+                                "slider_title_2": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Başlık Yazısı"
+                                },
+                                "slider_title_color_2": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Başlık Rengi"
+                                },
+                                "slider_content_2": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Metin Yazısı"
+                                },
+                                "slider_content_color_2": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Metin Rengi"
+                                },
+                                "slider_button_2": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Button Yazısı"
+                                },
+                                "slider_button_bg_color_2": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Arkaplan Rengi"
+                                },
+                                "slider_button_text_color_2": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Text Rengi"
+                                },
+                                "slider_picture_2": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_picture_2",
+                                    "label": "Slide Küçük Resmi"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Slide 3",
+                            "settings": {
+                                "slider_status_3": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Slide Pasif - Aktif"
+                                },
+                                "slider_url_3": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_3",
+                                    "label": "Slide Resmi",
+                                    "info": ""
+                                },
+                                "slider_link_3": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Linki"
+                                },
+                                "slider_target_3": {
+                                    "type": "checkbox",
+                                    "default_value": 0,
+                                    "label": "Linki Yeni Sekmede Aç",
+                                    "info": ""
+                                },
+                                "slider_color_3": {
+                                    "type": "colorpicker",
+                                    "default_value": "",
+                                    "label": "Arkaplan Rengi",
+                                    "info": ""
+                                },
+                                "slider_type_3": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "İçerik Solda, Küçük Resim Sağda",
+                                            "value": 1
+                                        },
+                                        {
+                                            "label": "Küçük Resim Solda, İçerik Sağda",
+                                            "value": 2
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Dar",
+                                            "value": 3
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Geniş",
+                                            "value": 4
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Dar",
+                                            "value": 5
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Geniş",
+                                            "value": 6
+                                        }
+                                    ],
+                                    "label": "Slide Yapısı"
+                                },
+                                "slider_align_3": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "Ortalı",
+                                            "value": "text-lg-center"
+                                        },
+                                        {
+                                            "label": "Sola Dayalı",
+                                            "value": "text-lg-left"
+                                        },
+                                        {
+                                            "label": "Sağa Dayalı",
+                                            "value": "text-lg-right"
+                                        }
+                                    ],
+                                    "label": "Slide Yazı Düzeni"
+                                },
+                                "slider_padding_top_3": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Üst Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda üstten alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_bottom_3": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Alt Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda alttan alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_horizontal_3": {
+                                    "type": "text",
+                                    "default_value": "50",
+                                    "label": "Slide İçerik Yatay Boşluk"
+                                },
+                                "slider_title_3": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Başlık Yazısı"
+                                },
+                                "slider_title_color_3": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Başlık Rengi"
+                                },
+                                "slider_content_3": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Metin Yazısı"
+                                },
+                                "slider_content_color_3": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Metin Rengi"
+                                },
+                                "slider_button_3": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Button Yazısı"
+                                },
+                                "slider_button_bg_color_3": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Arkaplan Rengi"
+                                },
+                                "slider_button_text_color_3": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Text Rengi"
+                                },
+                                "slider_picture_3": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_picture_3",
+                                    "label": "Slide Küçük Resmi"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Slide 4",
+                            "settings": {
+                                "slider_status_4": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Slide Pasif - Aktif"
+                                },
+                                "slider_url_4": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_4",
+                                    "label": "Slide Resmi",
+                                    "info": ""
+                                },
+                                "slider_link_4": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Linki"
+                                },
+                                "slider_target_4": {
+                                    "type": "checkbox",
+                                    "default_value": 0,
+                                    "label": "Linki Yeni Sekmede Aç",
+                                    "info": ""
+                                },
+                                "slider_color_4": {
+                                    "type": "colorpicker",
+                                    "default_value": "",
+                                    "label": "Arkaplan Rengi",
+                                    "info": ""
+                                },
+                                "slider_type_4": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "İçerik Solda, Küçük Resim Sağda",
+                                            "value": 1
+                                        },
+                                        {
+                                            "label": "Küçük Resim Solda, İçerik Sağda",
+                                            "value": 2
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Dar",
+                                            "value": 3
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Geniş",
+                                            "value": 4
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Dar",
+                                            "value": 5
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Geniş",
+                                            "value": 6
+                                        }
+                                    ],
+                                    "label": "Slide Yapısı"
+                                },
+                                "slider_align_4": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "Ortalı",
+                                            "value": "text-lg-center"
+                                        },
+                                        {
+                                            "label": "Sola Dayalı",
+                                            "value": "text-lg-left"
+                                        },
+                                        {
+                                            "label": "Sağa Dayalı",
+                                            "value": "text-lg-right"
+                                        }
+                                    ],
+                                    "label": "Slide Yazı Düzeni"
+                                },
+                                "slider_padding_top_4": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Üst Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda üstten alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_bottom_4": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Alt Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda alttan alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_horizontal_4": {
+                                    "type": "text",
+                                    "default_value": "50",
+                                    "label": "Slide İçerik Yatay Boşluk"
+                                },
+                                "slider_title_4": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Başlık Yazısı"
+                                },
+                                "slider_title_color_4": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Başlık Rengi"
+                                },
+                                "slider_content_4": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Metin Yazısı"
+                                },
+                                "slider_content_color_4": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Metin Rengi"
+                                },
+                                "slider_button_4": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Button Yazısı"
+                                },
+                                "slider_button_bg_color_4": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Arkaplan Rengi"
+                                },
+                                "slider_button_text_color_4": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Text Rengi"
+                                },
+                                "slider_picture_4": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_picture_4",
+                                    "label": "Slide Küçük Resmi"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Slide 5",
+                            "settings": {
+                                "slider_status_5": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Slide Pasif - Aktif"
+                                },
+                                "slider_url_5": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_5",
+                                    "label": "Slide Resmi",
+                                    "info": ""
+                                },
+                                "slider_link_5": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Linki"
+                                },
+                                "slider_target_5": {
+                                    "type": "checkbox",
+                                    "default_value": 0,
+                                    "label": "Linki Yeni Sekmede Aç",
+                                    "info": ""
+                                },
+                                "slider_color_5": {
+                                    "type": "colorpicker",
+                                    "default_value": "",
+                                    "label": "Arkaplan Rengi",
+                                    "info": ""
+                                },
+                                "slider_type_5": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "İçerik Solda, Küçük Resim Sağda",
+                                            "value": 1
+                                        },
+                                        {
+                                            "label": "Küçük Resim Solda, İçerik Sağda",
+                                            "value": 2
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Dar",
+                                            "value": 3
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Geniş",
+                                            "value": 4
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Dar",
+                                            "value": 5
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Geniş",
+                                            "value": 6
+                                        }
+                                    ],
+                                    "label": "Slide Yapısı"
+                                },
+                                "slider_align_5": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "Ortalı",
+                                            "value": "text-lg-center"
+                                        },
+                                        {
+                                            "label": "Sola Dayalı",
+                                            "value": "text-lg-left"
+                                        },
+                                        {
+                                            "label": "Sağa Dayalı",
+                                            "value": "text-lg-right"
+                                        }
+                                    ],
+                                    "label": "Slide Yazı Düzeni"
+                                },
+                                "slider_padding_top_5": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Üst Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda üstten alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_bottom_5": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Alt Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda alttan alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_horizontal_5": {
+                                    "type": "text",
+                                    "default_value": "50",
+                                    "label": "Slide İçerik Yatay Boşluk"
+                                },
+                                "slider_title_5": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Başlık Yazısı"
+                                },
+                                "slider_title_color_5": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Başlık Rengi"
+                                },
+                                "slider_content_5": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Metin Yazısı"
+                                },
+                                "slider_content_color_5": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Metin Rengi"
+                                },
+                                "slider_button_5": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Button Yazısı"
+                                },
+                                "slider_button_bg_color_5": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Arkaplan Rengi"
+                                },
+                                "slider_button_text_color_5": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Text Rengi"
+                                },
+                                "slider_picture_5": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_picture_5",
+                                    "label": "Slide Küçük Resmi"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Slide 6",
+                            "settings": {
+                                "slider_status_6": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Slide Pasif - Aktif"
+                                },
+                                "slider_url_6": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_6",
+                                    "label": "Slide Resmi",
+                                    "info": ""
+                                },
+                                "slider_link_6": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Linki"
+                                },
+                                "slider_target_6": {
+                                    "type": "checkbox",
+                                    "default_value": 0,
+                                    "label": "Linki Yeni Sekmede Aç",
+                                    "info": ""
+                                },
+                                "slider_color_6": {
+                                    "type": "colorpicker",
+                                    "default_value": "",
+                                    "label": "Arkaplan Rengi",
+                                    "info": ""
+                                },
+                                "slider_type_6": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "İçerik Solda, Küçük Resim Sağda",
+                                            "value": 1
+                                        },
+                                        {
+                                            "label": "Küçük Resim Solda, İçerik Sağda",
+                                            "value": 2
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Dar",
+                                            "value": 3
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Geniş",
+                                            "value": 4
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Dar",
+                                            "value": 5
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Geniş",
+                                            "value": 6
+                                        }
+                                    ],
+                                    "label": "Slide Yapısı"
+                                },
+                                "slider_align_6": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "Ortalı",
+                                            "value": "text-lg-center"
+                                        },
+                                        {
+                                            "label": "Sola Dayalı",
+                                            "value": "text-lg-left"
+                                        },
+                                        {
+                                            "label": "Sağa Dayalı",
+                                            "value": "text-lg-right"
+                                        }
+                                    ],
+                                    "label": "Slide Yazı Düzeni"
+                                },
+                                "slider_padding_top_6": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Üst Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda üstten alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_bottom_6": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Alt Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda alttan alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_horizontal_6": {
+                                    "type": "text",
+                                    "default_value": "50",
+                                    "label": "Slide İçerik Yatay Boşluk"
+                                },
+                                "slider_title_6": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Başlık Yazısı"
+                                },
+                                "slider_title_color_6": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Başlık Rengi"
+                                },
+                                "slider_content_6": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Metin Yazısı"
+                                },
+                                "slider_content_color_6": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Metin Rengi"
+                                },
+                                "slider_button_6": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Button Yazısı"
+                                },
+                                "slider_button_bg_color_6": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Arkaplan Rengi"
+                                },
+                                "slider_button_text_color_6": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Text Rengi"
+                                },
+                                "slider_picture_6": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_picture_6",
+                                    "label": "Slide Küçük Resmi"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Slide 7",
+                            "settings": {
+                                "slider_status_7": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Slide Pasif - Aktif"
+                                },
+                                "slider_url_7": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_7",
+                                    "label": "Slide Resmi",
+                                    "info": ""
+                                },
+                                "slider_link_7": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Linki"
+                                },
+                                "slider_target_7": {
+                                    "type": "checkbox",
+                                    "default_value": 0,
+                                    "label": "Linki Yeni Sekmede Aç",
+                                    "info": ""
+                                },
+                                "slider_color_7": {
+                                    "type": "colorpicker",
+                                    "default_value": "",
+                                    "label": "Arkaplan Rengi",
+                                    "info": ""
+                                },
+                                "slider_type_7": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "İçerik Solda, Küçük Resim Sağda",
+                                            "value": 1
+                                        },
+                                        {
+                                            "label": "Küçük Resim Solda, İçerik Sağda",
+                                            "value": 2
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Dar",
+                                            "value": 3
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Geniş",
+                                            "value": 4
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Dar",
+                                            "value": 5
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Geniş",
+                                            "value": 6
+                                        }
+                                    ],
+                                    "label": "Slide Yapısı"
+                                },
+                                "slider_align_7": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "Ortalı",
+                                            "value": "text-lg-center"
+                                        },
+                                        {
+                                            "label": "Sola Dayalı",
+                                            "value": "text-lg-left"
+                                        },
+                                        {
+                                            "label": "Sağa Dayalı",
+                                            "value": "text-lg-right"
+                                        }
+                                    ],
+                                    "label": "Slide Yazı Düzeni"
+                                },
+                                "slider_padding_top_7": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Üst Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda üstten alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_bottom_7": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Alt Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda alttan alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_horizontal_7": {
+                                    "type": "text",
+                                    "default_value": "50",
+                                    "label": "Slide İçerik Yatay Boşluk"
+                                },
+                                "slider_title_7": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Başlık Yazısı"
+                                },
+                                "slider_title_color_7": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Başlık Rengi"
+                                },
+                                "slider_content_7": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Metin Yazısı"
+                                },
+                                "slider_content_color_7": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Metin Rengi"
+                                },
+                                "slider_button_7": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Button Yazısı"
+                                },
+                                "slider_button_bg_color_7": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Arkaplan Rengi"
+                                },
+                                "slider_button_text_color_7": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Text Rengi"
+                                },
+                                "slider_picture_7": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_picture_7",
+                                    "label": "Slide Küçük Resmi"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Slide 8",
+                            "settings": {
+                                "slider_status_8": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Slide Pasif - Aktif"
+                                },
+                                "slider_url_8": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_8",
+                                    "label": "Slide Resmi",
+                                    "info": ""
+                                },
+                                "slider_link_8": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Linki"
+                                },
+                                "slider_target_8": {
+                                    "type": "checkbox",
+                                    "default_value": 0,
+                                    "label": "Linki Yeni Sekmede Aç",
+                                    "info": ""
+                                },
+                                "slider_color_8": {
+                                    "type": "colorpicker",
+                                    "default_value": "",
+                                    "label": "Arkaplan Rengi",
+                                    "info": ""
+                                },
+                                "slider_type_8": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "İçerik Solda, Küçük Resim Sağda",
+                                            "value": 1
+                                        },
+                                        {
+                                            "label": "Küçük Resim Solda, İçerik Sağda",
+                                            "value": 2
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Dar",
+                                            "value": 3
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Geniş",
+                                            "value": 4
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Dar",
+                                            "value": 5
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Geniş",
+                                            "value": 6
+                                        }
+                                    ],
+                                    "label": "Slide Yapısı"
+                                },
+                                "slider_align_8": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "Ortalı",
+                                            "value": "text-lg-center"
+                                        },
+                                        {
+                                            "label": "Sola Dayalı",
+                                            "value": "text-lg-left"
+                                        },
+                                        {
+                                            "label": "Sağa Dayalı",
+                                            "value": "text-lg-right"
+                                        }
+                                    ],
+                                    "label": "Slide Yazı Düzeni"
+                                },
+                                "slider_padding_top_8": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Üst Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda üstten alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_bottom_8": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Alt Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda alttan alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_horizontal_8": {
+                                    "type": "text",
+                                    "default_value": "50",
+                                    "label": "Slide İçerik Yatay Boşluk"
+                                },
+                                "slider_title_8": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Başlık Yazısı"
+                                },
+                                "slider_title_color_8": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Başlık Rengi"
+                                },
+                                "slider_content_8": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Metin Yazısı"
+                                },
+                                "slider_content_color_8": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Metin Rengi"
+                                },
+                                "slider_button_8": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Button Yazısı"
+                                },
+                                "slider_button_bg_color_8": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Arkaplan Rengi"
+                                },
+                                "slider_button_text_color_8": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Text Rengi"
+                                },
+                                "slider_picture_8": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_picture_8",
+                                    "label": "Slide Küçük Resmi"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Slide 9",
+                            "settings": {
+                                "slider_status_9": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Slide Pasif - Aktif"
+                                },
+                                "slider_url_9": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_9",
+                                    "label": "Slide Resmi",
+                                    "info": ""
+                                },
+                                "slider_link_9": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Linki"
+                                },
+                                "slider_target_9": {
+                                    "type": "checkbox",
+                                    "default_value": 0,
+                                    "label": "Linki Yeni Sekmede Aç",
+                                    "info": ""
+                                },
+                                "slider_color_9": {
+                                    "type": "colorpicker",
+                                    "default_value": "",
+                                    "label": "Arkaplan Rengi",
+                                    "info": ""
+                                },
+                                "slider_type_9": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "İçerik Solda, Küçük Resim Sağda",
+                                            "value": 1
+                                        },
+                                        {
+                                            "label": "Küçük Resim Solda, İçerik Sağda",
+                                            "value": 2
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Dar",
+                                            "value": 3
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Geniş",
+                                            "value": 4
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Dar",
+                                            "value": 5
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Geniş",
+                                            "value": 6
+                                        }
+                                    ],
+                                    "label": "Slide Yapısı"
+                                },
+                                "slider_align_9": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "Ortalı",
+                                            "value": "text-lg-center"
+                                        },
+                                        {
+                                            "label": "Sola Dayalı",
+                                            "value": "text-lg-left"
+                                        },
+                                        {
+                                            "label": "Sağa Dayalı",
+                                            "value": "text-lg-right"
+                                        }
+                                    ],
+                                    "label": "Slide Yazı Düzeni"
+                                },
+                                "slider_padding_top_9": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Üst Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda üstten alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_bottom_9": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Alt Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda alttan alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_horizontal_9": {
+                                    "type": "text",
+                                    "default_value": "50",
+                                    "label": "Slide İçerik Yatay Boşluk"
+                                },
+                                "slider_title_9": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Başlık Yazısı"
+                                },
+                                "slider_title_color_9": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Başlık Rengi"
+                                },
+                                "slider_content_9": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Metin Yazısı"
+                                },
+                                "slider_content_color_9": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Metin Rengi"
+                                },
+                                "slider_button_9": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Button Yazısı"
+                                },
+                                "slider_button_bg_color_9": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Arkaplan Rengi"
+                                },
+                                "slider_button_text_color_9": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Text Rengi"
+                                },
+                                "slider_picture_9": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_picture_9",
+                                    "label": "Slide Küçük Resmi"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Slide 10",
+                            "settings": {
+                                "slider_status_10": {
+                                    "type": "checkbox",
+                                    "default_value": 1,
+                                    "label": "Slide Pasif - Aktif"
+                                },
+                                "slider_url_10": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_10",
+                                    "label": "Slide Resmi",
+                                    "info": ""
+                                },
+                                "slider_link_10": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Linki"
+                                },
+                                "slider_target_10": {
+                                    "type": "checkbox",
+                                    "default_value": 0,
+                                    "label": "Linki Yeni Sekmede Aç",
+                                    "info": ""
+                                },
+                                "slider_color_10": {
+                                    "type": "colorpicker",
+                                    "default_value": "",
+                                    "label": "Arkaplan Rengi",
+                                    "info": ""
+                                },
+                                "slider_type_10": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "İçerik Solda, Küçük Resim Sağda",
+                                            "value": 1
+                                        },
+                                        {
+                                            "label": "Küçük Resim Solda, İçerik Sağda",
+                                            "value": 2
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Dar",
+                                            "value": 3
+                                        },
+                                        {
+                                            "label": "İçerik Üstte Küçük Resim Altta Ortalı Geniş",
+                                            "value": 4
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Dar",
+                                            "value": 5
+                                        },
+                                        {
+                                            "label": "İçerik Altta Küçük Resim Üstte Ortalı Geniş",
+                                            "value": 6
+                                        }
+                                    ],
+                                    "label": "Slide Yapısı"
+                                },
+                                "slider_align_10": {
+                                    "type": "select",
+                                    "default_value": "",
+                                    "options": [
+                                        {
+                                            "label": "Ortalı",
+                                            "value": "text-lg-center"
+                                        },
+                                        {
+                                            "label": "Sola Dayalı",
+                                            "value": "text-lg-left"
+                                        },
+                                        {
+                                            "label": "Sağa Dayalı",
+                                            "value": "text-lg-right"
+                                        }
+                                    ],
+                                    "label": "Slide Yazı Düzeni"
+                                },
+                                "slider_padding_top_10": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Üst Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda üstten alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_bottom_10": {
+                                    "type": "text",
+                                    "default_value": "15",
+                                    "label": "Slide İçerik Dikey Alt Boşluk",
+                                    "info": "İçerik (Başlık, Metin, Button ya da Resim) olduğunda alttan alacağı boşluk miktarını piksel olarak belirtiniz"
+                                },
+                                "slider_padding_horizontal_10": {
+                                    "type": "text",
+                                    "default_value": "50",
+                                    "label": "Slide İçerik Yatay Boşluk"
+                                },
+                                "slider_title_10": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Başlık Yazısı"
+                                },
+                                "slider_title_color_10": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Başlık Rengi"
+                                },
+                                "slider_content_10": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Metin Yazısı"
+                                },
+                                "slider_content_color_10": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Metin Rengi"
+                                },
+                                "slider_button_10": {
+                                    "type": "text",
+                                    "default_value": "",
+                                    "label": "Slide Button Yazısı"
+                                },
+                                "slider_button_bg_color_10": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Arkaplan Rengi"
+                                },
+                                "slider_button_text_color_10": {
+                                    "type": "colorpicker",
+                                    "default_value": "#ffffff",
+                                    "label": "Slide Button Text Rengi"
+                                },
+                                "slider_picture_10": {
+                                    "type": "image",
+                                    "default_value": "",
+                                    "filename": "slider_picture_10",
+                                    "label": "Slide Küçük Resmi"
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "Anasayfa Tema Bannerları",
+                "settings": {
+                    "theme_banner_check": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Tema Banner Genel Durumu"
+                    },
+                    "theme_banner_check_1": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Tema Banner 1 Durumu"
+                    },
+                    "theme_banner_link_1": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Tema Banner 1 Linki"
+                    },
+                    "theme_banner_tag_title_1": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Tema Banner 1 Resim Alt Etiketi"
+                    },
+                    "theme_banner_target_1": {
+                        "type": "checkbox",
+                        "default_value": 0,
+                        "label": "Yeni Sekmede Açılsın mı?"
+                    },
+                    "theme_banner_image_1": {
+                        "type": "image",
+                        "default_value": "",
+                        "filename": "theme_banner_image_1",
+                        "label": "Tema Banner 1 Resmi"
+                    },
+                    "theme_banner_check_2": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Tema Banner 2 Durumu"
+                    },
+                    "theme_banner_link_2": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Tema Banner 2 Linki"
+                    },
+                    "theme_banner_tag_title_2": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Tema Banner 2 Resim Alt Etiketi"
+                    },
+                    "theme_banner_target_2": {
+                        "type": "checkbox",
+                        "default_value": 0,
+                        "label": "Yeni Sekmede Açılsın mı?"
+                    },
+                    "theme_banner_image_2": {
+                        "type": "image",
+                        "default_value": "",
+                        "filename": "theme_banner_image_2",
+                        "label": "Tema Banner 2 Resmi"
+                    },
+                    "theme_banner_check_3": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Tema Banner 3 Durumu"
+                    },
+                    "theme_banner_link_3": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Tema Banner 3 Linki"
+                    },
+                    "theme_banner_tag_title_3": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Tema Banner 3 Resim Alt Etiketi"
+                    },
+                    "theme_banner_target_3": {
+                        "type": "checkbox",
+                        "default_value": 0,
+                        "label": "Yeni Sekmede Açılsın mı?"
+                    },
+                    "theme_banner_image_3": {
+                        "type": "image",
+                        "default_value": "",
+                        "filename": "theme_banner_image_3",
+                        "label": "Tema Banner 3 Resmi"
+                    }
+                }
+            },
+            {
+                "name": "Anasayfa Vitrin Başlıkları",
+                "settings": {
+                    "listtab_new_title": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Yeni Ürünler Başlığı"
+                    },
+                    "listtab_discounted_title": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "İndirimli Ürünler Başlığı"
+                    },
+                    "listtab_home_title": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Anasayfa Ürünler Başlığı"
+                    },
+                    "featured_products_title": {
+                        "type": "text",
+                        "default_value": "Öne Çıkan Teklifler",
+                        "label": "Sponsor Ürünler Başlığı"
+                    },
+                    "featured_products_sub_title": {
+                        "type": "text",
+                        "default_value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+                        "label": "Sponsor Ürünler Alt Başlığı"
+                    },
+                    "popular_products_title": {
+                        "type": "text",
+                        "default_value": "Popüler Ürünler",
+                        "label": "Popüler Ürünler Başlığı"
+                    },
+                    "popular_products_sub_title": {
+                        "type": "text",
+                        "default_value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+                        "label": "Popüler Ürünler Alt Başlığı"
+                    }
+                }
+            },
+            {
+                "name": "Anasayfa Full Banner",
+                "settings": {
+                    "full_banner_check": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Full Banner Durumu"
+                    },
+                    "full_banner_title": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Full Banner Başlık"
+                    },
+                    "full_banner_sub_title": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Full Banner Alt Başlık"
+                    },
+                    "full_banner_link": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Full Banner Linki"
+                    },
+                    "full_banner_target": {
+                        "type": "checkbox",
+                        "default_value": 0,
+                        "label": "Yeni Sekmede Açılsın mı?"
+                    },
+                    "full_banner_bg": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Full Banner Arka Plan Rengi"
+                    },
+                    "full_banner_image": {
+                        "type": "image",
+                        "default_value": "",
+                        "filename": "full_banner_image",
+                        "label": "Full Banner Resmi"
+                    }
+                }
+            },
+            {
+                "name": "İçerik Ayarları",
+                "settings": {
+                    "entry_bar_text_check": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Anasayfa Yazı Durumu"
+                    },
+                    "entry_bar_text_title": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Anasayfa Yazı Başlık"
+                    },
+                    "entry_bar_text_sub_title": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Anasayfa Yazı Alt Başlık"
+                    },
+                    "entry_bar_text_bg": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Anasayfa Yazı Arka Plan Rengi"
+                    }
+                }
+            },
+            {
+                "name": "Blog",
+                "settings": {
+                    "blog_check": {
+                        "type": "checkbox",
+                        "default_value": 1,
+                        "label": "Blog Durumu"
+                    },
+                    "blog_title": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Blog Başlığı"
+                    },
+                    "blog_sub_title": {
+                        "type": "text",
+                        "default_value": "",
+                        "label": "Blog Alt Başlığı"
+                    },
+                    "blog_read_more": {
+                        "type": "text",
+                        "default_value": "Devamını Oku",
+                        "label": "Blog Devamını Oku Butonu"
+                    }
+                }
+            }
+        ]
+    }
+}

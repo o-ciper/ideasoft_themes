@@ -1,0 +1,63 @@
+<div class="showcase">
+	<div class="showcase-image-container">
+		<a class="showcase-label-container" href="{{ item.product.url }}" aria-label="Product Detail">
+            {% if item.product.realAmount == 0 %}
+                <div class="sold-out-label"><span>{{ theme.settings.label_soldout }}</span></div>
+            {% else %}
+                <div class="showcase-label-group">
+                    {% if item.product.isDiscounted %}
+                        <div class="discount-label">%{{ item.product.discountPercent }}</div>
+                    {% endif %}
+                    {% if item.product.isNew %}
+                        <div class="new-label">{{ theme.settings.label_new }}</div>
+                    {% endif %}
+                </div>
+			{% endif %}
+            {% if item.product.isDigitalProduct %}
+                <div class="digital-label">{{ theme.settings.label_digital }}</div>
+            {% endif %}
+		</a>
+        {% if item.product.hasGift %}
+            <div class="showcase-gift">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <path d="M16.9166 2.33334C17.6057 2.3331 18.2837 2.50726 18.8873 2.83959C19.491 3.17192 20.0007 3.65161 20.3691 4.23399C20.7374 4.81637 20.9524 5.4825 20.9939 6.17033C21.0355 6.85817 20.9023 7.54533 20.6068 8.16784L24.5 8.16667C24.8094 8.16667 25.1061 8.28959 25.3249 8.50838C25.5437 8.72717 25.6666 9.02392 25.6666 9.33334V14C25.6666 14.3094 25.5437 14.6062 25.3249 14.825C25.1061 15.0438 24.8094 15.1667 24.5 15.1667H23.3333V24.5C23.3333 24.8094 23.2104 25.1062 22.9916 25.325C22.7728 25.5438 22.4761 25.6667 22.1666 25.6667H5.83331C5.52389 25.6667 5.22715 25.5438 5.00836 25.325C4.78956 25.1062 4.66665 24.8094 4.66665 24.5V15.1667H3.49998C3.19056 15.1667 2.89381 15.0438 2.67502 14.825C2.45623 14.6062 2.33331 14.3094 2.33331 14V9.33334C2.33331 9.02392 2.45623 8.72717 2.67502 8.50838C2.89381 8.28959 3.19056 8.16667 3.49998 8.16667L7.39315 8.16784C6.97753 7.29479 6.88521 6.30258 7.13263 5.36784C7.38005 4.4331 7.95115 3.61649 8.74426 3.06338C9.53737 2.51028 10.501 2.25657 11.4637 2.34742C12.4263 2.43827 13.3255 2.86778 14.0011 3.5595C14.3804 3.17045 14.8338 2.86146 15.3346 2.65084C15.8354 2.44022 16.3734 2.33226 16.9166 2.33334ZM21 15.1667H6.99998V23.3333H21V15.1667ZM23.3333 10.5H4.66665V12.8333H23.3333V10.5ZM11.0833 4.66667C10.6339 4.66689 10.2018 4.84001 9.87653 5.15015C9.55127 5.46029 9.3578 5.88367 9.3362 6.33257C9.3146 6.78147 9.46654 7.22148 9.76052 7.56141C10.0545 7.90134 10.468 8.11514 10.9153 8.1585L11.0833 8.16667H12.8333V6.41667C12.8333 5.98164 12.6712 5.56222 12.3788 5.24018C12.0863 4.91815 11.6843 4.7166 11.2513 4.67484L11.0833 4.66667ZM16.9166 4.66667L16.7486 4.67484C16.3443 4.71358 15.9659 4.89181 15.6786 5.17897C15.3912 5.46612 15.2127 5.84431 15.1736 6.24867L15.1666 6.41667V8.16667H16.9166L17.0846 8.1585C17.5175 8.11654 17.9192 7.9149 18.2115 7.59289C18.5038 7.27088 18.6658 6.85157 18.6658 6.41667C18.6658 5.98178 18.5038 5.56246 18.2115 5.24045C17.9192 4.91844 17.5175 4.7168 17.0846 4.67484L16.9166 4.66667Z" fill="#FCD754"/>
+                </svg>
+            </div>
+        {% endif %}
+        <div class="showcase-image{% if theme.settings.display_image_cover %} image-cover{% endif %}{% if item.product.primaryImage is null %} no-picture{% endif%}">
+            <a href="{{ item.product.url }}" title="{{ item.product.fullName }}">
+                <img loading="lazy" decoding="async" src="{{ item.product.primaryImage.thumbUrl | default(getNopicImageUrl()) }}" alt="{{ item.product.primaryImage.alt | default(item.product.fullName) }}">
+            </a>
+        </div>
+	</div>
+	<div class="showcase-content">
+		<div class="showcase-title">
+			<a href="{{ item.product.url }}" title="{{ item.product.fullName }}">{{ item.product.fullName }}</a>
+		</div>
+		{% if preferences.sales_allowed %}
+            <div class="showcase-price{% if item.product.isDiscounted %} has-discount{% endif %}">
+                {% if item.product.isDiscounted %}
+                    <div class="showcase-price-old">
+                        {{ item.product.priceWithTax(preferences.default_currency) | money ~ ' ' ~ preferences.default_currency }}
+                    </div>
+                {% endif %}
+                <div class="showcase-price-new">
+                    {{ item.product.discountedPriceWithTax(preferences.default_currency) | money ~ ' ' ~ preferences.default_currency }}
+                </div>
+            </div>
+		{% endif %}
+        {% if preferences.sales_allowed %}
+            <div class="showcase-buttons">
+                {% if item.product.stockAmount > 0 %}
+                    {% if item.product.realAmount > 0 %}
+                        <a href="javascript:void(0);" class="add-to-cart-button" data-selector="add-to-cart" data-context="showcase" data-product-id="{{ item.product.id }}">{{ theme.settings.showcase_addtocart_button }}</a>
+                    {% else %}
+                        <a href="javascript:void(0);" class="no-stock-button">{{ theme.settings.showcase_nostock_button }}</a>
+                    {% endif %}
+                {% else %}
+                    <a href="javascript:void(0);" class="no-stock-button">{{ theme.settings.showcase_nostock_button }}</a>
+                {% endif %}
+            </div>
+        {% endif %}
+	</div>
+</div>

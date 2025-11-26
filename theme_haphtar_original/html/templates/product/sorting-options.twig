@@ -1,0 +1,41 @@
+{% set hasSortingOptions = (showcase.items | length > 0) %}
+{% if hasSortingOptions %}
+    <div id="filter-wrapper" class="{{ 1 in theme.settings.display_sorting_options ? 'has-sorting-option ' : '' }}">
+        <div class="filter-wrapper-header">
+            {% if preferences.use_filter_block_menu %}
+                <div class="filter-options-title openbox" data-target="filter-menu" data-overlay="true" data-close="true" data-mode="custom">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3.66669 6.4165H18.3334" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6.41669 11H15.5834" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10.0833 15.5835H11.9166" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {{ getLang("_ProductListFilterTitle_") }}
+                    <span></span>
+                </div>
+            {% endif %}
+            {% if 1 in theme.settings.display_sorting_options %}
+                <div class="sorting-options-title openbox" data-target="sorting-options-content" data-mode="custom">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.3916 16.3165L11.6416 13.5665C11.275 13.1998 10.725 13.1998 10.3583 13.5665L7.60831 16.3165C7.24165 16.6832 7.24165 17.2332 7.60831 17.5998C7.97498 17.9665 8.52498 17.9665 8.89165 17.5998L11 15.4915L13.1083 17.5998C13.2916 17.7832 13.475 17.8748 13.75 17.8748C14.025 17.8748 14.2083 17.7832 14.3916 17.5998C14.7583 17.2332 14.7583 16.6832 14.3916 16.3165ZM10.3583 9.34984C10.5416 9.53317 10.725 9.62484 11 9.62484C11.275 9.62484 11.4583 9.53317 11.6416 9.34984L14.3916 6.59984C14.7583 6.23317 14.7583 5.68317 14.3916 5.3165C14.025 4.94984 13.475 4.94984 13.1083 5.3165L11 7.42484L8.89165 5.3165C8.52498 4.94984 7.97498 4.94984 7.60831 5.3165C7.24165 5.68317 7.24165 6.23317 7.60831 6.59984L10.3583 9.34984Z" fill="black"/>
+                    </svg>
+                    {{ getLang("_ProductListSortingOptionsTitle_") }}
+                </div>
+            {% endif %}
+            {% if theme.settings.display_showcase_sorting_options %}
+                <div class="mobile-filter-order-button">
+                    <span class="active" data-selector="dual-sorting">
+                        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.875 0.5H8.125C8.88439 0.5 9.5 1.11561 9.5 1.875V8.125C9.5 8.88439 8.88439 9.5 8.125 9.5H1.875C1.11561 9.5 0.5 8.88439 0.5 8.125V1.875C0.5 1.11561 1.11561 0.5 1.875 0.5Z" stroke="black"/><path d="M1.875 12.5H8.125C8.88439 12.5 9.5 13.1156 9.5 13.875V20.125C9.5 20.8844 8.88439 21.5 8.125 21.5H1.875C1.11561 21.5 0.5 20.8844 0.5 20.125V13.875C0.5 13.1156 1.11561 12.5 1.875 12.5Z" stroke="black"/><path d="M13.875 0.5H20.125C20.8844 0.5 21.5 1.11561 21.5 1.875V8.125C21.5 8.88439 20.8844 9.5 20.125 9.5H13.875C13.1156 9.5 12.5 8.88439 12.5 8.125V1.875C12.5 1.11561 13.1156 0.5 13.875 0.5Z" stroke="black"/><path d="M13.875 12.5H20.125C20.8844 12.5 21.5 13.1156 21.5 13.875V20.125C21.5 20.8844 20.8844 21.5 20.125 21.5H13.875C13.1156 21.5 12.5 20.8844 12.5 20.125V13.875C12.5 13.1156 13.1156 12.5 13.875 12.5Z" stroke="black"/></svg>
+                    </span>
+                    <span data-selector="single-sorting">
+                        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="9.5" width="9" height="21" rx="1.5" transform="rotate(-90 0.5 9.5)" stroke="black"/><rect x="0.5" y="21.5" width="9" height="21" rx="1.5" transform="rotate(-90 0.5 21.5)" stroke="black"/></svg>
+                    </span>
+                </div>
+            {% endif %}
+        </div>
+        {% if 1 in theme.settings.display_sorting_options %}
+            <div class="filter-wrapper-content">
+                {% include 'html/snippets/_system/showcase/sorting-options.twig' %}
+            </div>
+        {% endif %}
+    </div>
+{% endif %}
