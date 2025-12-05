@@ -21,7 +21,89 @@ $transition-base: all .2s ease-in-out;
 $radius-base: 0.4rem;
 $shadow-base: 0 0 10px 0 rgba(0,0,0,0.05);
 
+$color-primary: {{ theme.settings.color_primary }};
+
 @import 'mixin';
+
+/* myedit */
+
+/* @Extra Code */
+/* Aşağıdaki root kontrollerini lütfen değiştirmeyiniz */
+:root {
+    --gutter: #{$gutter};
+    {% for i in 1..40 %}
+        --spacer-{{ i }}: {{ i*4 }}px;
+    {% endfor %}
+    {% for i in 10..120 %}
+        --font-size-{{ i }}: {{ i }}px;
+    {% endfor %}
+}
+
+@include max($lg) {
+    :root {
+        {% for i in 1..20 %}
+            --spacer-{{ i }}: {{ i*3 }}px;
+        {% endfor %}
+        {% for i in 21..29 %}
+            --spacer-{{ i }}: {{ i*(2.5) }}px;
+        {% endfor %}
+        {% for i in 30..40 %}
+            --spacer-{{ i }}: {{ i*2 }}px;
+        {% endfor %}
+        {% for i in 10..14 %}
+            --font-size-{{ i }}: {{ i*(0.95) }}px;
+        {% endfor %}
+        {% for i in 15..18 %}
+            --font-size-{{ i }}: {{ i*(0.90) }}px;
+        {% endfor %}
+        {% for i in 19..28 %}
+            --font-size-{{ i }}: {{ i*(0.80) }}px;
+        {% endfor %}
+        {% for i in 29..36 %}
+            --font-size-{{ i }}: {{ i*(0.75) }}px;
+        {% endfor %}
+        {% for i in 37..84 %}
+            --font-size-{{ i }}: {{ i*(0.65) }}px;
+        {% endfor %}
+        {% for i in 85..120 %}
+            --font-size-{{ i }}: {{ i*(0.55) }}px;
+        {% endfor %}
+    }
+}
+
+@include max($sm) {
+    :root {
+        {% for i in 1..20 %}
+            --spacer-{{ i }}: {{ i*2 }}px;
+        {% endfor %}
+        {% for i in 21..29 %}
+            --spacer-{{ i }}: {{ i*(1.5) }}px;
+        {% endfor %}
+        {% for i in 30..40 %}
+            --spacer-{{ i }}: {{ i*1 }}px;
+        {% endfor %}
+        {% for i in 10..14 %}
+            --font-size-{{ i }}: {{ i*(0.85) }}px;
+        {% endfor %}
+        {% for i in 15..18 %}
+            --font-size-{{ i }}: {{ i*(0.80) }}px;
+        {% endfor %}
+        {% for i in 19..28 %}
+            --font-size-{{ i }}: {{ i*(0.75) }}px;
+        {% endfor %}
+        {% for i in 29..36 %}
+            --font-size-{{ i }}: {{ i*(0.70) }}px;
+        {% endfor %}
+        {% for i in 37..84 %}
+            --font-size-{{ i }}: {{ i*(0.55) }}px;
+        {% endfor %}
+        {% for i in 85..120 %}
+            --font-size-{{ i }}: {{ i*(0.45) }}px;
+        {% endfor %}
+    }
+}
+/* endmyedit */
+
 
 body {
 	font-size: 1.2rem;
@@ -79,14 +161,20 @@ a {
 	}
 	.header-middle {
 		.header-middle-inside {
-			padding: 2rem 0;
+			// padding: 2rem 0;
+			// myedit
+			padding: 1rem 0;
+			// endmyedit
 			border-bottom: 1px solid $border-color;
 		}
 	}
 	.header-bottom {
 		.header-bottom-inside {
 			position: relative;
-			min-height: 7rem;
+			// min-height: 7rem;
+			// myedit
+			min-height: 5rem;
+			// endmyedit
 		}
 	}
 	@include max($md) {
@@ -598,6 +686,37 @@ body {
 	box-shadow: $shadow-base;
 }
 
+// myedit
+.slider-2 .slider-description {
+    padding: .5rem 1rem;
+    bottom: auto !important;
+    left: 50% !important;
+    top: 70% !important;
+    transform: translate(-50%, -80%);
+    width: 80%;
+    text-align: center !important;
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    border-radius: 4px;
+    font-family: 'Nunito' !important;
+    color: #ffc107 !important;
+    text-shadow: 2px 2px 4px #000000;
+    font-size: 36px !important;
+    font-weight: 700;
+}
+
+@media (max-width: 991px) {
+	.slider-2 .slider-description {
+		font-size: 26px !important;
+    }
+}
+
+@media (max-width: 767px) {
+	.slider-2 .slider-description {
+		display: block;
+    }
+}
+// endmyedit
+
 .banner {
 	img {
 		box-shadow: $shadow-base;
@@ -664,6 +783,18 @@ body {
 		box-shadow: none;
 	}
 }
+
+// myedit
+/* @Contact Us */
+/* myedit */  
+.contact-us {
+	font-size: 16px;
+}
+
+#contact-form  {
+	font-size: 15px;
+}
+// endmyedit
 
 /* @Footer */
 #footer {
@@ -2279,17 +2410,19 @@ a.add-my-favorites {
 	}
 }
 
-{# myedit #}
+/* myedit */
 /* #Blog Container */
 .entry-blog-container {
+	margin-top: var(--spacer-9);
     .entry-blog-header {
         text-align: center;
-        margin-bottom: var(--spacer-20);
+        margin-bottom: var(--spacer-4);
         > span {
             display: block;
             color: $color-text;
             @include text-type-5;
             margin-bottom: var(--spacer-4);
+			font-size: 24px;
             &:only-child {
                 margin-bottom: 0;
             }
@@ -2298,6 +2431,7 @@ a.add-my-favorites {
             color: $color-sub-text;
             @include text-type-4;
             margin-bottom: 0;
+			font-size: 24px;
         }
     }
     .entry-blog-content {
@@ -2409,7 +2543,7 @@ a.add-my-favorites {
         }
     }
 }
-{# endmyedit #}
+/* endmyedit */
 
 .blog-list-search {
 	form {

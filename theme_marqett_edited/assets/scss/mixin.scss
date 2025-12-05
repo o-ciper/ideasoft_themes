@@ -5,6 +5,48 @@ $lg : 1199;
 $gutter: 15px;
 
 /* myedit */
+/* Color Template */
+$color-secondary: #828480;
+$color-third: #878787;
+$color-fourth: #f25984;
+$color-fifth: #73828b;
+
+/* Color Text */
+$color-text: #363232;
+$color-sub-text: #7a7474;
+
+/* Color Base */
+$color-border: #ededed;
+$color-background: #f3f3f3;
+
+/* Color Social */
+$color-whatsapp: #25D366;
+$color-facebook: #485A96;
+$color-google: #4285F4;
+$color-instagram: #C13584;
+$color-youtube: #FF0000;
+$color-twitter: #1DA1F2;
+$color-pinterest: #E60023;
+$color-linkedin: #0077B5;
+$color-discord: #7289DA;
+
+/* Global Variables */
+$aspect-ratio: 1;
+$percentage-ratio: 10%;
+$border-radius: 4px;
+// $gutter: var(--spacer-5);
+
+$color-white: #FFFFFF;
+$color-primary-lighten: lighten($color-primary, $percentage-ratio);
+$color-primary-darken: darken($color-primary, $percentage-ratio);
+$color-secondary-lighten: lighten($color-secondary, $percentage-ratio);
+$color-secondary-darken: darken($color-secondary, $percentage-ratio);
+$color-third-lighten: lighten($color-third, $percentage-ratio);
+$color-third-darken: darken($color-third, $percentage-ratio);
+$color-fourth-lighten: lighten($color-fourth, $percentage-ratio);
+$color-fourth-darken: darken($color-fourth, $percentage-ratio);
+$color-fifth-lighten: lighten($color-fifth, $percentage-ratio);
+$color-fifth-darken: darken($color-fifth, $percentage-ratio);
 
 /* Line Rule */
 @mixin line-rule($value) {
@@ -136,6 +178,8 @@ $gutter: 15px;
 	-moz-border-radius: $radius;
 	-webkit-border-radius: $radius;
 }
+
+$transition: all .2s linear;
 
 /* myeditend */
 

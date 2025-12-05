@@ -64,19 +64,127 @@
 			</div>
 			{% endif %}
 		</div>
+		
 		{# myedit #}
-		<h3>UHS Taşıma Üniteleri ve Hizmetleri Geliştirme A.Ş. 2024 Şubat ayında, tedarik zincirinin taşımacılık ve malzeme elleçleme aşamalarında kullanılan özel ekipmanların ithalatı, üretilmesi ve sürekli geliştirilerek müşterilerine sunulması vizyonu ile kuruldu.</h3>
-		<p>Kurucu ortakların, 30 yılı aşan tecrübelerini kendi alanında dünya lideri üretici firmaların ürün ve çözümleri ile birleştirerek Türkiye ve komşu coğrafyalarda müşterilerine sunmak misyonu ile çıktığı bu yolculukta odak nokta hep;
-		<ul>
-			<li>Verimlilik</li>
-			<li>Maliyet düşürme</li>
-			<li>İşi oldurma</li>
-			<li>Süreç iyileştirme</li>
-			<li>Çevreye saygı ve</li>
-			<li>Sürekliliği sağlama</li>
-		</ul>
-		üzerine olacaktır.</p>
-		{# myedit #}
+		<style>
+			#uhs-custom-entry-homepage {
+				padding-top: 10px;
+			}
+			@media (max-width: 575px) {
+				#uhs-custom-entry-homepage {
+					background-color: #ffffff;
+					font-family: "Nunito", sans-serif;
+				}
+			}
+
+			@media (min-width: 1200px) {
+				#uhs-custom-entry-homepage {
+					margin-top: 20px;
+					padding-top: 10px;
+				}
+			}
+
+			#sektorel-cozumler-homepage-container {
+				position: relative;
+			}
+
+			#sektorel-cozumler-details-btn {
+				background-color: #ffc107;
+				color: #0d1924;
+				border: 1px solid #f0b504;
+				padding: 5px 10px;
+				font-size: 16px;
+				border-radius: 4px;
+				cursor: pointer;
+				transition: background-color 0.3s ease;
+				margin-top: 15px;
+				/* position: absolute;
+				bottom: 0px;
+				left: 4px; */
+			}
+
+			#sektorel-cozumler-details-btn:hover {
+				background-color: #f9a928;
+			}
+
+			#sektorel-cozumler-details-btn a {
+				text-decoration: none;
+				color: inherit;
+			}
+
+			.sektorel-cozumler-list {
+			    color: #333;
+			    /* font-family: helvetica, arial, sans-serif; */
+			    padding-left: 30px;
+			    margin-bottom: 12px;
+			}
+
+			.sektorel-cozumler-list li {
+			    list-style-type: disc;
+			    padding-left: 0px;
+			    line-height: 24px;
+			}
+
+			.custom-homepage-container {
+				margin-top: 35px;
+				margin-bottom: 45px;
+			}
+
+			.homepage-section-header {
+				font-size: 24px;
+				font-weight: 600;
+				margin-bottom: 15px;
+				color: rgb(54, 50, 50);
+				text-align: center;
+			}
+
+			#temsil-ettiklerimiz-homepage-container img {
+				border-radius: 4px;
+			}
+
+			#hammar-link img {
+				margin-bottom: 15px;
+			}
+		</style>
+
+		<div id="uhs-custom-entry-homepage" class="vlt-animate-element elementor-element elementor-element-3810fcf elementor-widget elementor-widget-heading animate__animated animate__mikael" data-animation-name="mikael" data-id="3810fcf" data-element_type="widget" data-settings="{&quot;vlt_animated_widget_animation&quot;:&quot;mikael&quot;}" data-widget_type="heading.default" style="box-sizing: border-box; animation-duration: 1s; animation-fill-mode: both; animation-name: vlt_animation_block; animation-timing-function: ease-in-out; will-change: transform; --flex-direction: initial; --flex-wrap: initial; --justify-content: initial; --align-items: initial; --align-content: initial; --gap: initial; --flex-basis: initial; --flex-grow: initial; --flex-shrink: initial; --order: initial; --align-self: initial; align-self: auto; flex: 0 1 auto; order: 0; place-content: normal; align-items: normal; flex-flow: row; gap: 12px; position: relative; margin-bottom: 20px; font-size: 16px;--animate-delay: 200ms; color: #333;">
+			<p>UHS Taşıma Üniteleri ve Hizmetleri Geliştirme A.Ş. 2024 Şubat ayında, tedarik zincirinin taşımacılık ve malzeme elleçleme aşamalarında kullanılan özel ekipmanların ithalatı, üretilmesi ve sürekli geliştirilerek müşterilerine sunulması vizyonu ile kuruldu.</p>
+			<div id="urunler-ve-hizmetler-homepage-container" class="custom-homepage-container">
+				<h2 id="urunler-ve-hizmetler-header" class="homepage-section-header">Ürünler ve Hizmetler</h2>
+				{{ macro_global('slider', 2) }}
+			</div>
+			<div id="sektorel-cozumler-homepage-container" class="custom-homepage-container">
+				<h2 id="sektorel-cozumler-header" class="homepage-section-header">Neden UHS?</h2>
+				<p>Kurucu ortakların, 30 yılı aşan tecrübelerini kendi alanında dünya lideri üretici firmaların ürün ve çözümleri ile birleştirerek Türkiye ve komşu coğrafyalarda müşterilerine sunmak misyonu ile çıktığı bu yolculukta lojistik ve taşımacılık ihtiyaçlarınız için geniş yelpazede çözümler sunuyoruz.</p>
+				<ul class="sektorel-cozumler-list">
+					<li>Konteyner taşımalarına yönelik özel çözümler</li>
+					<li>Konteyner terminal operasyonlarına destek</li>
+					<li>Savunma sanayi</li>
+					<li>Tek araçla büyük kablo makaralarını yükleme ve boşaltma</li>
+					<li>Intermodal taşıma operasyonlarına destek</li>
+					<li>Demiryolu terminalleri operasyon desteği</li>
+					<li>Doğal afet yönetimi</li>
+					<li>Organizasyon operasyonları</li>
+					<li>Tank konteyner operasyonları</li>
+					<li>İnşaat projeleri</li>
+				</ul>
+				<button id="sektorel-cozumler-details-btn">
+					<a href="https://www.uhsolutions.com.tr/sayfa/sektorel-cozumler">Detaylı Bilgi</a>
+					<svg version="1.1" fill="currentColor" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="22px" height="12px" viewBox="0 0 52 16" xml:space="preserve"><polygon points="0.6,9 48.7,9 43.5,14.3 44.9,15.7 52.6,8 52.6,8 52.6,8 44.9,0.3 43.5,1.7 48.7,7 0.6,7 "></polygon></svg>
+				</button>
+			</div>
+			<div id="temsil-ettiklerimiz-homepage-container" class="custom-homepage-container">
+				<h2 id="temsil-ettiklerimiz-header" class="homepage-section-header">Temsil Ettiklerimiz</h2>
+				<a id="hammar-link" href="https://hammarlift.com/" target="_blank">
+					<img src="https://uhsolutions.com.tr/class/INNOVAEditor/assets/temsil-ettiklerimiz/hammar-banner-scaled.png" alt="HAMMAR lift link banner">
+				</a>
+				<a href="https://www.vakocontainerhandling.com/" target="_blank">
+					<img src="https://uhsolutions.com.tr/class/INNOVAEditor/assets/temsil-ettiklerimiz/vako-banner-scaled.png" alt="HAMMAR lift link banner">
+				</a>
+			</div>
+		</div>
+
+		{# endmyedit #}
 	</div>
 	{% set productList = getProducts('home', {'limit': 20}) %}
 	{% if productList | length > 0 %}

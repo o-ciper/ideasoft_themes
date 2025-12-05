@@ -552,6 +552,56 @@
                 }
             },
             {
+                "name": "Renk Ayarları",
+                "settings": {
+                    "color_primary": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Tema Birincil Rengi"
+                    },
+                    "header_footer_background_color": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Header Footer Zemin Rengi"
+                    },
+                    "color_text_discount_label": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "İndirimli Etiketi Yazı Rengi"
+                    },
+                    "color_background_discount_label": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "İndirimli Etiketi Arkaplan Rengi"
+                    },
+                    "color_text_new_label": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Yeni Etiketi Yazı Rengi"
+                    },
+                    "color_background_new_label": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Yeni Etiketi Arkaplan Rengi"
+                    },
+                    "color_gift_label": {
+                        "type": "colorpicker",
+                        "default_value": "",
+                        "label": "Hediyeli Etiketi Etiket Rengi"
+                    },
+                    "color_text_digital_label": {
+                        "type": "colorpicker",
+                        "default_value": "#ffffff",
+                        "label": "Dijital Etiketi Yazı Rengi"
+                    },
+                    "color_background_digital_label": {
+                        "type": "colorpicker",
+                        "default_value": "#4285F4",
+                        "label": "Dijital Etiketi Arkaplan Rengi"
+                    }
+                }
+            },
+            {
                 "name": "Blog",
                 "settings": {
                     "blog_check": {
